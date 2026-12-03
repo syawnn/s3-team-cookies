@@ -34,7 +34,10 @@ Create a branch for each change, commit with your matric number,
 push your branch and open a pull request.
 A groupmate reviews the changes before merging.
 
-## Firebase and Live Website
+## Firebase 
 
 Firebase project: To be configured.  
-Live URL: To be added.
+
+## Live Website
+
+https://s3-team-cookies.web.app
