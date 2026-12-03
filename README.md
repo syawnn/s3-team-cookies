@@ -6,6 +6,7 @@ Group: 6
 Repository: s3-team-cookies
 
 ## About
+
 A group food-ordering app where students can browse shops,
 view menus and place orders.
 
@@ -13,9 +14,10 @@ Base app: CampusEats Week 5 starter.
 
 ## Group Members
 
-| Matric | Shop | Feature | Branch | Folder |
-|---|---|---|---|---|
-| 2410376 | Wani Cafe | To be confirmed | To be confirmed | To be confirmed |
+| Matric  | Shop      | Feature         | Branch                    | Folder                          |
+| ------- | --------- | --------------- | ------------------------- | ------------------------------- |
+| 2410376 | Wani Cafe | To be confirmed | To be confirmed           | To be confirmed                 |
+| 2417740 | Mamak Mia | Queue estimator | `feature-queue-estimator` | `src/features/queue-estimator/` |
 
 Add one row for each remaining group member.
 

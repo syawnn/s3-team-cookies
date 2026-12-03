@@ -97,5 +97,164 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "2417740-mamak-mia",
+    "name": "Mamak Mia",
+    "location": "Mahallah Asiah, Block CF",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2417740-m1",
+        "name": "Roti Canai",
+        "description": "Fried flatbread with curry sauce",
+        "price": 1.5,
+        "category": "Bread",
+        "popular": true,
+        "available": true,
+        "keywords": ["roti", "canai", "bread", "curry"]
+      },
+      {
+        "id": "2417740-m2",
+        "name": "Teh Tarik",
+        "description": "Hot milk tea with sugar",
+        "price": 2.2,
+        "category": "Beverage",
+        "popular": true,
+        "available": true,
+        "keywords": ["teh", "tarik", "tea", "milk", "beverage"]
+      },
+      {
+        "id": "2417740-m3",
+        "name": "Mee Goreng Mamak",
+        "description": "Stir-fried noodles with vegetables and meat",
+        "price": 6.0,
+        "category": "Noodles",
+        "popular": false,
+        "available": true,
+        "keywords": ["mee", "goreng", "mamak", "noodles", "fried"]
+      },
+      {
+        "id": "2417740-m4",
+        "name": "Cheese Naan",
+        "description": "Grilled flatbread with cheese and herbs",
+        "price": 4.5,
+        "category": "Bread",
+        "popular": true,
+        "available": false,
+        "keywords": ["cheese", "naan", "bread"]
+      },
+      {
+        "id": "2417740-m5",
+        "name": "Kopi O",
+        "description": "Hot coffee",
+        "price": 1.8,
+        "category": "Beverage",
+        "popular": false,
+        "available": true,
+        "keywords": ["kopi", "coffee", "beverage"]
+      },
+      {
+        "id": "2417740-m6",
+        "name": "Rojak Mee",
+        "description": "Mixed noodle with peanut sauce",
+        "price": 5.5,
+        "category": "Noodles",
+        "popular": false,
+        "available": false,
+        "keywords": ["rojak", "mee", "noodles", "peanut"]
+      },
+      {
+        "id": "2417740-m7",
+        "name": "Nasi Goreng Kampung",
+        "description": "Stir-fried rice with kangkung and anchovies",
+        "price": 6.5,
+        "category": "Rice",
+        "popular": true,
+        "available": true,
+        "keywords": ["nasi", "goreng", "kampung", "rice", "fried"]
+      },
+      {
+        "id": "2417740-m8",
+        "name": "Cendol",
+        "description": "Iced dessert with coconut milk, palm sugar, and green rice flour jelly",
+        "price": 3.5,
+        "category": "Dessert",
+        "popular": true,
+        "available": true,
+        "keywords": ["cendol", "dessert", "coconut", "iced"]
+      },
+      {
+        "id": "2417740-m9",
+        "name": "Nasi Lemak",
+        "description": "Coconut milk rice with sambal, anchovies, peanuts, and boiled egg",
+        "price": 4.5,
+        "category": "Rice",
+        "popular": false,
+        "available": true,
+        "keywords": ["nasi", "lemak", "rice", "sambal", "egg"]
+      },
+      {
+        "id": "2417740-m10",
+        "name": "ABC (Ais Batu Campur)",
+        "description": "Shaved ice with sweet corn, red beans, grass jelly, and syrup",
+        "price": 4.5,
+        "category": "Dessert",
+        "popular": false,
+        "available": false,
+        "keywords": ["abc", "ais", "batu", "campur", "dessert", "ice"]
+      },
+      {
+        "id": "2417740-m11",
+        "name": "Maggi Goreng",
+        "description": "Stir-fried instant noodles with egg and vegetables",
+        "price": 5.0,
+        "category": "Noodles",
+        "popular": false,
+        "available": true,
+        "keywords": ["maggi", "goreng", "noodles", "fried"]
+      },
+      {
+        "id": "2417740-m12",
+        "name": "Roti Telur",
+        "description": "Fried flatbread with egg inside, served with curry sauce",
+        "price": 2.5,
+        "category": "Bread",
+        "popular": false,
+        "available": true,
+        "keywords": ["roti", "telur", "egg", "bread", "curry"]
+      },
+      {
+        "id": "2417740-m13",
+        "name": "Milo Ais",
+        "description": "Iced chocolate malt drink",
+        "price": 3.0,
+        "category": "Beverage",
+        "popular": false,
+        "available": true,
+        "keywords": ["milo", "ais", "iced", "chocolate", "beverage"]
+      },
+      {
+        "id": "2417740-m14",
+        "name": "Nasi Ayam Goreng",
+        "description": "Steamed rice with fried chicken, cucumber, and chili sauce",
+        "price": 7.5,
+        "category": "Rice",
+        "popular": false,
+        "available": true,
+        "keywords": ["nasi", "ayam", "goreng", "rice", "chicken", "fried"]
+      },
+      {
+        "id": "2417740-m15",
+        "name": "Telur Mata",
+        "description": "Sunny-side-up fried egg, a side dish for any meal",
+        "price": 1.5,
+        "category": "Side Dish",
+        "popular": false,
+        "available": true,
+        "keywords": ["telur", "mata", "egg", "side"]
+      }
+    ]
   }
 ]
