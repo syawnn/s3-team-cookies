@@ -16,7 +16,7 @@ Base app: CampusEats Week 5 starter.
 
 | Matric  | Shop      | Feature         | Branch                    | Folder                          |
 | ------- | --------- | --------------- | ------------------------- | ------------------------------- |
-| 2410376 | Wani Cafe | To be confirmed | To be confirmed           | To be confirmed                 |
+| 2410376 | The Daily Bite | Ratings and reviews | 'feature-reviews' | 'src/features/reviews/' |                 |
 | 2417740 | Mamak Mia | Queue estimator | `feature-queue-estimator` | `src/features/queue-estimator/` |
 
 Add one row for each remaining group member.
