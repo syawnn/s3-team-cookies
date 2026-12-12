@@ -190,5 +190,24 @@
         "keywords": ["telur", "mata", "egg", "side"]
       }
     ]
-  }
+  },
+  {
+        "id": "2415896-kafe-aminah",
+        "name": "Minha Cafe",
+        "location": "Mahallah Aminah",
+        "openHours": "7:00 am - 9:00 pm",
+        "isOpen" : true,
+        "menu": [
+            { "id":"2415896-am-1", "name":"Nasi Goreng Kampung", "description":"Fried rice with anchovies and chillies", "price":6.5, "category":"Rice", "available": true, "tags":["Chef's Recommend","Malaysian style fried rice"] },
+            { "id":"2415896-am-2", "name":"Nasi Goreng Special", "description":"Fried rice with egg, cucumber, and prawn", "price":8.5, "category":"Rice", "available": true, "tags":["Spicy","Malaysian style fried rice"] },
+            { "id":"2415896-am-3", "name":"Maggi Goreng mamak", "description":"Fried noodles with egg and chillies", "price":6.5, "category":"Noodles", "available": true, "tags":["Spicy","Malaysian style noodles"] },
+            { "id":"2415896-am-4", "name":"Kuey Teow Goreng", "description":"Flat rice noodles with clam and sprouts", "price":7.5, "category":"Noodles", "available": true, "tags":["Spicy","Malaysian style flat noodles"] },
+            { "id":"2415896-am-5", "name":"Lempeng", "description":"Pancake with Sambal/Sugar", "price":4.5, "category":"Desserts", "available": true, "tags":["Chef's Recommend","Malaysian traditional dessert"] },
+            { "id":"2415896-am-6", "name":"Teh Tarik", "description":"Classic Malaysian milk tea", "price":2.5, "category":"Drinks", "available": true, "tags":["Sweet","Milk tea"] },
+            { "id":"2415896-am-7", "name":"Milo", "description":"Chocolate malt drink", "price":2.5, "category":"Drinks", "available": true, "tags":["Sweet","Malaysian chocolate drink"] },
+            { "id":"2415896-am-8", "name":"Teh O", "description":"Classic Malaysian tea", "price":1.5, "category":"Drinks", "available": true, "tags":["Sweet","Malaysian tea"] },
+            { "id":"2415896-am-9", "name":"Donut Susu", "description":"Milk-glazed donut", "price":0.5, "category":"Desserts", "available": true, "tags":["Chef's Recommend","Malaysian dessert"] }
+        
+        ]
+    }
 ]
