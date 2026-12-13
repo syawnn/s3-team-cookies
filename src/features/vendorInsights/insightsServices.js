@@ -73,7 +73,7 @@ export function computeVendorInsights( orders = [], vendorId = '') {
     }
 
     const bestSellers = Array.from(itemMap.values())
-    .sort((a,b) => b.qtySold = a.qtySold || b.revenue - a.revenue)
+    .sort((a,b) => b.qtySold - a.qtySold || b.revenue - a.revenue)
     .slice(0,5)
 
     const busyHours = Array.from(hourMap.entries())
