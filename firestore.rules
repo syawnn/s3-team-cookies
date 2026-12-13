@@ -39,7 +39,8 @@ service cloud.firestore {
 
     match /orders/{orderId} {
       // Queue Estimator owner 2417740 — signed-in users can count active orders in queue
-      allow read: if signedIn();
+      //Vendor Insights (2415896) - shop owner reads own orders for best seller & busy hours
+      allow read: if signedIn() || (signedIn() && vendorOwner(resource.data.vendorId) == request.auth.uid);
       allow create: if signedIn() && request.resource.data.studentUid == request.auth.uid;
       allow update: if signedIn() && (
         isAdmin() ||

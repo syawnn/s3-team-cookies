@@ -5,6 +5,7 @@ import MenuList from "../components/MenuList.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
 import QueueBadge from "../features/queue-estimator/QueueBadge.jsx";
 import PrepTimeEditor from "../features/queue-estimator/PrepTimeEditor.jsx";
+import VendorInsights from "../features/vendorInsights/VendorInsights.jsx";
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
@@ -46,7 +47,15 @@ function VendorPage() {
         />
       )}
 
-      <MenuList items={vendor.menu} />
+      {/* Vendor Insights (Feature #6 - 2415896)*/}
+      {user?.uid && user.uid === vendor.ownerUid && (
+        <VendorInsights vendorId={vendor.id} vendorName={vendor.name} />
+      )}
+
+      <MenuList items={vendor.menu} 
+      isOpen={vendor.isOpen !== false}
+      onAdd={(item) => addToCart(item, vendor.id, vendor.name)}
+      />
     </section>
   );
 }
