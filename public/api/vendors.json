@@ -1,213 +1,167 @@
-[
-  {
-    "id": "2410376-the-daily-bite",
-    "name": "The Daily Bite",
-    "location": "Student Center",
-    "openHours": "8:00 am - 9:00 pm",
-    "isOpen": true,
-    "menu": [
-      {
-        "id": "2410376-m1",
-        "name": "Nasi Lemak Ayam",
-        "description": "Coconut rice with fried chicken, sambal, egg and peanuts",
-        "price": 8.5,
-        "category": "Rice",
-        "available": true
-      },
-      {
-        "id": "2410376-m2",
-        "name": "Mee Goreng Mamak",
-        "description": "Fried noodles with vegetables, egg and spicy sauce",
-        "price": 6.5,
-        "category": "Noodles",
-        "available": true
-      },
-      {
-        "id": "2410376-m3",
-        "name": "Teh Ais",
-        "description": "Iced Malaysian milk tea",
-        "price": 2.5,
-        "category": "Drinks",
-        "available": false
-      }
-    ]
-  },
-  {
-    "id": "2417740-mamak-mia",
-    "name": "Mamak Mia",
-    "location": "Mahallah Asiah, Block CF",
-    "openHours": "7:00 am - 10:00 pm",
-    "isOpen": true,
-    "menu": [
-      {
-        "id": "2417740-m1",
-        "name": "Roti Canai",
-        "description": "Fried flatbread with curry sauce",
-        "price": 1.5,
-        "category": "Bread",
-        "popular": true,
-        "available": true,
-        "keywords": ["roti", "canai", "bread", "curry"]
-      },
-      {
-        "id": "2417740-m2",
-        "name": "Teh Tarik",
-        "description": "Hot milk tea with sugar",
-        "price": 2.2,
-        "category": "Beverage",
-        "popular": true,
-        "available": true,
-        "keywords": ["teh", "tarik", "tea", "milk", "beverage"]
-      },
-      {
-        "id": "2417740-m3",
-        "name": "Mee Goreng Mamak",
-        "description": "Stir-fried noodles with vegetables and meat",
-        "price": 6.0,
-        "category": "Noodles",
-        "popular": false,
-        "available": true,
-        "keywords": ["mee", "goreng", "mamak", "noodles", "fried"]
-      },
-      {
-        "id": "2417740-m4",
-        "name": "Cheese Naan",
-        "description": "Grilled flatbread with cheese and herbs",
-        "price": 4.5,
-        "category": "Bread",
-        "popular": true,
-        "available": false,
-        "keywords": ["cheese", "naan", "bread"]
-      },
-      {
-        "id": "2417740-m5",
-        "name": "Kopi O",
-        "description": "Hot coffee",
-        "price": 1.8,
-        "category": "Beverage",
-        "popular": false,
-        "available": true,
-        "keywords": ["kopi", "coffee", "beverage"]
-      },
-      {
-        "id": "2417740-m6",
-        "name": "Rojak Mee",
-        "description": "Mixed noodle with peanut sauce",
-        "price": 5.5,
-        "category": "Noodles",
-        "popular": false,
-        "available": false,
-        "keywords": ["rojak", "mee", "noodles", "peanut"]
-      },
-      {
-        "id": "2417740-m7",
-        "name": "Nasi Goreng Kampung",
-        "description": "Stir-fried rice with kangkung and anchovies",
-        "price": 6.5,
-        "category": "Rice",
-        "popular": true,
-        "available": true,
-        "keywords": ["nasi", "goreng", "kampung", "rice", "fried"]
-      },
-      {
-        "id": "2417740-m8",
-        "name": "Cendol",
-        "description": "Iced dessert with coconut milk, palm sugar, and green rice flour jelly",
-        "price": 3.5,
-        "category": "Dessert",
-        "popular": true,
-        "available": true,
-        "keywords": ["cendol", "dessert", "coconut", "iced"]
-      },
-      {
-        "id": "2417740-m9",
-        "name": "Nasi Lemak",
-        "description": "Coconut milk rice with sambal, anchovies, peanuts, and boiled egg",
-        "price": 4.5,
-        "category": "Rice",
-        "popular": false,
-        "available": true,
-        "keywords": ["nasi", "lemak", "rice", "sambal", "egg"]
-      },
-      {
-        "id": "2417740-m10",
-        "name": "ABC (Ais Batu Campur)",
-        "description": "Shaved ice with sweet corn, red beans, grass jelly, and syrup",
-        "price": 4.5,
-        "category": "Dessert",
-        "popular": false,
-        "available": false,
-        "keywords": ["abc", "ais", "batu", "campur", "dessert", "ice"]
-      },
-      {
-        "id": "2417740-m11",
-        "name": "Maggi Goreng",
-        "description": "Stir-fried instant noodles with egg and vegetables",
-        "price": 5.0,
-        "category": "Noodles",
-        "popular": false,
-        "available": true,
-        "keywords": ["maggi", "goreng", "noodles", "fried"]
-      },
-      {
-        "id": "2417740-m12",
-        "name": "Roti Telur",
-        "description": "Fried flatbread with egg inside, served with curry sauce",
-        "price": 2.5,
-        "category": "Bread",
-        "popular": false,
-        "available": true,
-        "keywords": ["roti", "telur", "egg", "bread", "curry"]
-      },
-      {
-        "id": "2417740-m13",
-        "name": "Milo Ais",
-        "description": "Iced chocolate malt drink",
-        "price": 3.0,
-        "category": "Beverage",
-        "popular": false,
-        "available": true,
-        "keywords": ["milo", "ais", "iced", "chocolate", "beverage"]
-      },
-      {
-        "id": "2417740-m14",
-        "name": "Nasi Ayam Goreng",
-        "description": "Steamed rice with fried chicken, cucumber, and chili sauce",
-        "price": 7.5,
-        "category": "Rice",
-        "popular": false,
-        "available": true,
-        "keywords": ["nasi", "ayam", "goreng", "rice", "chicken", "fried"]
-      },
-      {
-        "id": "2417740-m15",
-        "name": "Telur Mata",
-        "description": "Sunny-side-up fried egg, a side dish for any meal",
-        "price": 1.5,
-        "category": "Side Dish",
-        "popular": false,
-        "available": true,
-        "keywords": ["telur", "mata", "egg", "side"]
-      }
-    ]
-  },
-  {
-        "id": "2415896-kafe-aminah",
-        "name": "Minha Cafe",
-        "location": "Mahallah Aminah",
-        "openHours": "7:00 am - 9:00 pm",
-        "isOpen" : true,
-        "menu": [
-            { "id":"2415896-am-1", "name":"Nasi Goreng Kampung", "description":"Fried rice with anchovies and chillies", "price":6.5, "category":"Rice", "available": true, "tags":["Chef's Recommend","Malaysian style fried rice"] },
-            { "id":"2415896-am-2", "name":"Nasi Goreng Special", "description":"Fried rice with egg, cucumber, and prawn", "price":8.5, "category":"Rice", "available": true, "tags":["Spicy","Malaysian style fried rice"] },
-            { "id":"2415896-am-3", "name":"Maggi Goreng mamak", "description":"Fried noodles with egg and chillies", "price":6.5, "category":"Noodles", "available": true, "tags":["Spicy","Malaysian style noodles"] },
-            { "id":"2415896-am-4", "name":"Kuey Teow Goreng", "description":"Flat rice noodles with clam and sprouts", "price":7.5, "category":"Noodles", "available": true, "tags":["Spicy","Malaysian style flat noodles"] },
-            { "id":"2415896-am-5", "name":"Lempeng", "description":"Pancake with Sambal/Sugar", "price":4.5, "category":"Desserts", "available": true, "tags":["Chef's Recommend","Malaysian traditional dessert"] },
-            { "id":"2415896-am-6", "name":"Teh Tarik", "description":"Classic Malaysian milk tea", "price":2.5, "category":"Drinks", "available": true, "tags":["Sweet","Milk tea"] },
-            { "id":"2415896-am-7", "name":"Milo", "description":"Chocolate malt drink", "price":2.5, "category":"Drinks", "available": true, "tags":["Sweet","Malaysian chocolate drink"] },
-            { "id":"2415896-am-8", "name":"Teh O", "description":"Classic Malaysian tea", "price":1.5, "category":"Drinks", "available": true, "tags":["Sweet","Malaysian tea"] },
-            { "id":"2415896-am-9", "name":"Donut Susu", "description":"Milk-glazed donut", "price":0.5, "category":"Desserts", "available": true, "tags":["Chef's Recommend","Malaysian dessert"] }
-        
-        ]
+
+{
+  "vendors": [
+    {
+      "id": "2410376-the-daily-bite",
+      "name": "The Daily Bite",
+      "location": "Student Center",
+      "openingHours": "8:00 AM - 9:00 PM",
+      "menu": [
+        {
+          "id": "db-001",
+          "name": "Chicken Rice",
+          "description": "Steamed rice served with roasted chicken.",
+          "price": 7.5,
+          "category": "Rice",
+          "available": true,
+          "halalStatus": "Halal",
+          "allergens": []
+        },
+        {
+          "id": "db-002",
+          "name": "Beef Burger",
+          "description": "Juicy beef patty served with fresh vegetables.",
+          "price": 8.5,
+          "category": "Western",
+          "available": true,
+          "halalStatus": "Halal",
+          "allergens": []
+        },
+        {
+          "id": "db-003",
+          "name": "Iced Lemon Tea",
+          "description": "Refreshing homemade lemon tea.",
+          "price": 2.5,
+          "category": "Drinks",
+          "available": true,
+          "halalStatus": "Halal",
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "2417740-mamak-mia",
+      "name": "Mamak Mia",
+      "location": "Mahallah Asiah Block CF",
+      "openingHours": "7:00 AM - 10:00 PM",
+      "menu": [
+        {
+          "id": "mm-001",
+          "name": "Roti Canai",
+          "description": "Traditional Malaysian flatbread served with dhal curry.",
+          "price": 1.5,
+          "category": "Breakfast",
+          "available": true,
+          "halalStatus": "Halal",
+          "allergens": ["gluten"]
+        },
+        {
+          "id": "mm-002",
+          "name": "Nasi Goreng",
+          "description": "Fried rice with vegetables and egg.",
+          "price": 6.5,
+          "category": "Rice",
+          "available": true,
+          "halalStatus": "Halal",
+          "allergens": ["eggs"]
+        },
+        {
+          "id": "mm-003",
+          "name": "Maggi Goreng",
+          "description": "Stir-fried instant noodles with vegetables and egg.",
+          "price": 6.0,
+          "category": "Noodles",
+          "available": true,
+          "halalStatus": "Halal",
+          "allergens": ["gluten", "eggs", "soy"]
+        }
+      ]
+    },
+    {
+      "id": "2415896-kafe-aminah",
+      "name": "Minha Cafe",
+      "location": "Mahallah Aminah",
+      "openingHours": "7:00 AM - 9:00 PM",
+      "menu": [
+        {
+          "id": "ma-001",
+          "name": "Nasi Lemak",
+          "description": "Coconut rice served with sambal, egg and peanuts.",
+          "price": 5.0,
+          "category": "Rice",
+          "available": true,
+          "halalStatus": "Halal",
+          "allergens": ["eggs", "peanuts"]
+        },
+        {
+          "id": "ma-002",
+          "name": "Mee Kari",
+          "description": "Noodles served in rich curry broth.",
+          "price": 6.5,
+          "category": "Noodles",
+          "available": true,
+          "halalStatus": "Halal",
+          "allergens": ["gluten", "shellfish"]
+        },
+        {
+          "id": "ma-003",
+          "name": "Milo Ais",
+          "description": "Iced chocolate malt drink.",
+          "price": 2.5,
+          "category": "Drinks",
+          "available": true,
+          "halalStatus": "Halal",
+          "allergens": ["milk", "soy"]
+        }
+      ]
+    },
+    {
+      "id": "hannahs-cafe",
+      "name": "Hannah's Cafe",
+      "location": "Mahallah Asma",
+      "openingHours": "8:00 AM - 10:00 PM",
+      "menu": [
+        {
+          "id": "hc-001",
+          "name": "Signature Chicken Rice",
+          "description": "A delicious chicken rice meal.",
+          "price": 7.5,
+          "category": "Rice",
+          "available": true,
+          "halalStatus": "Halal",
+          "allergens": []
+        },
+        {
+          "id": "hc-002",
+          "name": "Creamy Chicken Pasta",
+          "description": "Creamy pasta served with tender chicken.",
+          "price": 9.0,
+          "category": "Western",
+          "available": true,
+          "halalStatus": "Halal",
+          "allergens": ["gluten", "milk"]
+        },
+        {
+          "id": "hc-003",
+          "name": "Iced Chocolate",
+          "description": "Rich chocolate drink served cold.",
+          "price": 3.5,
+          "category": "Drinks",
+          "available": true,
+          "halalStatus": "Halal",
+          "allergens": ["milk", "soy"]
+        }
+        {
+          "id": "hc-004",
+          "name": "Iced Latte",
+          "description": "Freshly brewed espresso combined with chilled milk, served over ice.",
+          "price": 3.5,
+          "category": "Drinks",
+          "available": true,
+          "halalStatus": "Halal",
+          "allergens": ["milk"]
+        }
+      ]
     }
-]
+  ]
+}
