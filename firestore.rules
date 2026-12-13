@@ -1,46 +1,98 @@
+
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Check whether the user is signed in.
     function signedIn() {
       return request.auth != null;
     }
 
+    // Check whether the user is an admin.
     function isAdmin() {
       return signedIn() &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+        get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.role == 'admin';
     }
 
+    // Get the owner UID of a vendor.
     function vendorOwner(vendorId) {
-      return get(/databases/$(database)/documents/vendors/$(vendorId)).data.ownerUid;
+      return get(
+        /databases/$(database)/documents/vendors/$(vendorId)
+      ).data.ownerUid;
     }
+
 
     match /users/{uid} {
-      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
-      allow create: if signedIn() && request.auth.uid == uid;
+
+      allow read: if signedIn() &&
+        (request.auth.uid == uid || isAdmin());
+
+      allow create: if signedIn() &&
+        request.auth.uid == uid;
+
       allow update: if signedIn() && (
         isAdmin() ||
-        (request.auth.uid == uid && request.resource.data.role == resource.data.role)
+        (
+          request.auth.uid == uid &&
+          request.resource.data.role == resource.data.role
+        )
       );
     }
 
+
     match /vendors/{vendorId} {
-      allow read: if resource.data.approved == true || isAdmin() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+
+      allow read: if
+        resource.data.approved == true ||
+        isAdmin() ||
+        (
+          signedIn() &&
+          resource.data.ownerUid == request.auth.uid
+        );
+
       allow create: if signedIn();
-      // Queue Estimator owner 2417740
-      allow update: if isAdmin() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+
+      // Only admin or the shop owner can update vendor information.
+      allow update: if
+        isAdmin() ||
+        (
+          signedIn() &&
+          resource.data.ownerUid == request.auth.uid
+        );
+
       allow delete: if isAdmin();
 
+
       match /menu/{itemId} {
+
+        // Students can read halal and allergen information.
         allow read: if true;
-        allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+
+        // Only the shop owner or admin can
+        // create, update or delete menu items.
+        allow create, update, delete: if
+          isAdmin() ||
+          (
+            signedIn() &&
+            vendorOwner(vendorId) == request.auth.uid
+          );
       }
     }
 
+
     match /orders/{orderId} {
-      // Queue Estimator owner 2417740 — signed-in users can count active orders in queue
+
+      // Signed-in users can read orders.
       allow read: if signedIn();
-      allow create: if signedIn() && request.resource.data.studentUid == request.auth.uid;
+
+      // Students can create their own orders.
+      allow create: if signedIn() &&
+        request.resource.data.studentUid == request.auth.uid;
+
+      // Admin, vendor owner or order owner can update.
       allow update: if signedIn() && (
         isAdmin() ||
         vendorOwner(resource.data.vendorId) == request.auth.uid ||
