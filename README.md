@@ -16,10 +16,10 @@ Base app: CampusEats Week 5 starter.
 
 | Matric  | Shop      | Feature         | Branch                    | Folder                          |
 | ------- | --------- | --------------- | ------------------------- | ------------------------------- |
-| 2410376 | The Daily Bite | Ratings and reviews | 'feature-reviews' | 'src/features/reviews/' |                 |
+| 2410376 | The Daily Bite | Ratings and reviews | `feature-reviews` | `src/features/reviews/` |  
 | 2417740 | Mamak Mia | Queue estimator | `feature-queue-estimator` | `src/features/queue-estimator/` |
 | 2415896 | Minha Cafe | Queue estimator | `feature-vendorInsights` | `src/features/vendorInsights/` |
-
+| 2413672 | Ivory Cafe | Favourites | `feature-favourites` | `src/features/favourites/` |
 Add one row for each remaining group member.
 
 ## Run Locally

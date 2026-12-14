@@ -209,5 +209,95 @@
             { "id":"2415896-am-9", "name":"Donut Susu", "description":"Milk-glazed donut", "price":0.5, "category":"Desserts", "available": true, "tags":["Chef's Recommend","Malaysian dessert"] }
         
         ]
-    }
+    },
+    {
+      "id": "2413672-ivory-cafe",
+      "name": "Ivory Cafe",
+      "location": "KICT, Ground Floor",
+      "openHours": "9:30 am - 10:00 pm",
+      "isOpen": true,
+      "menu": [
+      {
+        "id": "2413672-m1",
+        "name": "Chocolate Brownie",
+        "description": "A rich, fudgy chocolate brownie with a soft centre.",
+        "price": 7,
+        "category": "Pastries",
+        "available": true,
+        "popular": true,
+        "popularity": 3
+      },
+      {
+        "id": "2413672-m2",
+        "name": "Strawberry Cheesecake",
+        "description": "Creamy cheesecake with a biscuit base and strawberry topping.",
+        "price": 10,
+        "category": "Pastries",
+        "available": false,
+        "popular": true,
+        "popularity": 2
+      },
+      {
+        "id": "2413672-m3",
+        "name": "Chicken Alfredo Pasta",
+        "description": "Pasta with tender chicken in a creamy Alfredo sauce.",
+        "price": 13,
+        "category": "Meals",
+        "available": true,
+        "popular": true,   
+        "popularity": 3 
+      },
+      {
+        "id": "2413672-m4",
+        "name": "Spaghetti Bolognese",
+        "description": "Spaghetti served with a rich tomato and minced meat sauce.",
+        "price": 14,
+        "category": "Meals",
+        "available": true,
+        "popular": false,
+        "popularity": 1
+      },
+      {
+        "id": "2413672-m5",
+        "name": "Grilled Chicken Sandwich",
+        "description": "Grilled chicken with fresh lettuce and creamy dressing in toasted bread.",
+        "price": 10,
+        "category": "Meals",
+        "available": true,
+        "popular": true,
+        "popularity": 3
+      },
+      {
+        "id": "2413672-m6",
+        "name": "Iced Chocolate",
+        "description": "A rich and creamy chocolate drink served over ice.",
+        "price": 8,
+        "category": "Drinks",
+        "available": true,
+        "popular": false,
+        "popularity": 1
+      },
+      {
+        "id": "2413672-m7",
+        "name": "Cafe Latte",
+        "description": "Espresso blended with steamed milk and a light layer of foam.",
+        "price": 6,
+        "category": "Drinks",
+        "available": true,
+        "popular": true,
+        "popularity": 2
+      },
+      {
+        "id": "2413672-m8",
+        "name": "Mango Smoothie",
+        "description": "A smooth and refreshing blended mango drink.",
+        "price": 7,
+        "category": "Drinks",
+        "available": false,
+        "popular": true,
+        "popularity": 3
+      }
+    ]
+      
+  }
 ]
