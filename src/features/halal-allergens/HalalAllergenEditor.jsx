@@ -3,15 +3,15 @@ import { doc, updateDoc } from "firebase/firestore";
 import { db } from "../../firebase.js";
 
 const COMMON_ALLERGENS = [
-  "Milk",
-  "Eggs",
-  "Peanuts",
-  "Tree Nuts",
-  "Soy",
-  "Wheat",
-  "Fish",
-  "Shellfish",
-  "Sesame",
+  "milk",
+  "eggs",
+  "peanuts",
+  "tree_nuts",
+  "soy",
+  "gluten",
+  "fish",
+  "shellfish",
+  "sesame",
 ];
 
 export default function HalalAllergenEditor({ item, vendorId }) {

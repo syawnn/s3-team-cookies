@@ -12,7 +12,9 @@
         "description": "Coconut rice with fried chicken, sambal, egg and peanuts",
         "price": 8.5,
         "category": "Rice",
-        "available": true
+        "available": true,
+        "halalStatus": "Halal",
+        "allergens": ["eggs", "peanuts"]
       },
       {
         "id": "2410376-m2",
@@ -20,7 +22,9 @@
         "description": "Fried noodles with vegetables, egg and spicy sauce",
         "price": 6.5,
         "category": "Noodles",
-        "available": true
+        "available": true,
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "eggs"]
       },
       {
         "id": "2410376-m3",
@@ -28,7 +32,9 @@
         "description": "Iced Malaysian milk tea",
         "price": 2.5,
         "category": "Drinks",
-        "available": false
+        "available": false,
+        "halalStatus": "Halal",
+        "allergens": ["milk"]
       }
     ]
   },
@@ -47,7 +53,9 @@
         "category": "Bread",
         "popular": true,
         "available": true,
-        "keywords": ["roti", "canai", "bread", "curry"]
+        "keywords": ["roti", "canai", "bread", "curry"],
+        "halalStatus": "Halal",
+        "allergens": ["gluten"]
       },
       {
         "id": "2417740-m2",
@@ -57,7 +65,9 @@
         "category": "Beverage",
         "popular": true,
         "available": true,
-        "keywords": ["teh", "tarik", "tea", "milk", "beverage"]
+        "keywords": ["teh", "tarik", "tea", "milk", "beverage"],
+        "halalStatus": "Halal",
+        "allergens": ["milk"]
       },
       {
         "id": "2417740-m3",
@@ -67,7 +77,9 @@
         "category": "Noodles",
         "popular": false,
         "available": true,
-        "keywords": ["mee", "goreng", "mamak", "noodles", "fried"]
+        "keywords": ["mee", "goreng", "mamak", "noodles", "fried"],
+        "halalStatus": "Halal",
+        "allergens": ["gluten"]
       },
       {
         "id": "2417740-m4",
@@ -77,7 +89,9 @@
         "category": "Bread",
         "popular": true,
         "available": false,
-        "keywords": ["cheese", "naan", "bread"]
+        "keywords": ["cheese", "naan", "bread"],
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "milk"]
       },
       {
         "id": "2417740-m5",
@@ -87,7 +101,9 @@
         "category": "Beverage",
         "popular": false,
         "available": true,
-        "keywords": ["kopi", "coffee", "beverage"]
+        "keywords": ["kopi", "coffee", "beverage"],
+        "halalStatus": "Halal",
+        "allergens": []
       },
       {
         "id": "2417740-m6",
@@ -97,7 +113,9 @@
         "category": "Noodles",
         "popular": false,
         "available": false,
-        "keywords": ["rojak", "mee", "noodles", "peanut"]
+        "keywords": ["rojak", "mee", "noodles", "peanut"],
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "peanuts"]
       },
       {
         "id": "2417740-m7",
@@ -107,7 +125,9 @@
         "category": "Rice",
         "popular": true,
         "available": true,
-        "keywords": ["nasi", "goreng", "kampung", "rice", "fried"]
+        "keywords": ["nasi", "goreng", "kampung", "rice", "fried"],
+        "halalStatus": "Halal",
+        "allergens": []
       },
       {
         "id": "2417740-m8",
@@ -117,7 +137,9 @@
         "category": "Dessert",
         "popular": true,
         "available": true,
-        "keywords": ["cendol", "dessert", "coconut", "iced"]
+        "keywords": ["cendol", "dessert", "coconut", "iced"],
+        "halalStatus": "Halal",
+        "allergens": []
       },
       {
         "id": "2417740-m9",
@@ -127,7 +149,9 @@
         "category": "Rice",
         "popular": false,
         "available": true,
-        "keywords": ["nasi", "lemak", "rice", "sambal", "egg"]
+        "keywords": ["nasi", "lemak", "rice", "sambal", "egg"],
+        "halalStatus": "Halal",
+        "allergens": ["peanuts", "eggs"]
       },
       {
         "id": "2417740-m10",
@@ -137,7 +161,9 @@
         "category": "Dessert",
         "popular": false,
         "available": false,
-        "keywords": ["abc", "ais", "batu", "campur", "dessert", "ice"]
+        "keywords": ["abc", "ais", "batu", "campur", "dessert", "ice"],
+        "halalStatus": "Halal",
+        "allergens": []
       },
       {
         "id": "2417740-m11",
@@ -147,7 +173,9 @@
         "category": "Noodles",
         "popular": false,
         "available": true,
-        "keywords": ["maggi", "goreng", "noodles", "fried"]
+        "keywords": ["maggi", "goreng", "noodles", "fried"],
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "eggs"]
       },
       {
         "id": "2417740-m12",
@@ -157,7 +185,9 @@
         "category": "Bread",
         "popular": false,
         "available": true,
-        "keywords": ["roti", "telur", "egg", "bread", "curry"]
+        "keywords": ["roti", "telur", "egg", "bread", "curry"],
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "eggs"]
       },
       {
         "id": "2417740-m13",
@@ -167,7 +197,9 @@
         "category": "Beverage",
         "popular": false,
         "available": true,
-        "keywords": ["milo", "ais", "iced", "chocolate", "beverage"]
+        "keywords": ["milo", "ais", "iced", "chocolate", "beverage"],
+        "halalStatus": "Halal",
+        "allergens": ["milk", "soy"]
       },
       {
         "id": "2417740-m14",
@@ -177,7 +209,9 @@
         "category": "Rice",
         "popular": false,
         "available": true,
-        "keywords": ["nasi", "ayam", "goreng", "rice", "chicken", "fried"]
+        "keywords": ["nasi", "ayam", "goreng", "rice", "chicken", "fried"],
+        "halalStatus": "Halal",
+        "allergens": []
       },
       {
         "id": "2417740-m15",
@@ -187,36 +221,127 @@
         "category": "Side Dish",
         "popular": false,
         "available": true,
-        "keywords": ["telur", "mata", "egg", "side"]
+        "keywords": ["telur", "mata", "egg", "side"],
+        "halalStatus": "Halal",
+        "allergens": ["eggs"]
       }
     ]
   },
   {
-        "id": "2415896-kafe-aminah",
-        "name": "Minha Cafe",
-        "location": "Mahallah Aminah",
-        "openHours": "7:00 am - 9:00 pm",
-        "isOpen" : true,
-        "menu": [
-            { "id":"2415896-am-1", "name":"Nasi Goreng Kampung", "description":"Fried rice with anchovies and chillies", "price":6.5, "category":"Rice", "available": true, "tags":["Chef's Recommend","Malaysian style fried rice"] },
-            { "id":"2415896-am-2", "name":"Nasi Goreng Special", "description":"Fried rice with egg, cucumber, and prawn", "price":8.5, "category":"Rice", "available": true, "tags":["Spicy","Malaysian style fried rice"] },
-            { "id":"2415896-am-3", "name":"Maggi Goreng mamak", "description":"Fried noodles with egg and chillies", "price":6.5, "category":"Noodles", "available": true, "tags":["Spicy","Malaysian style noodles"] },
-            { "id":"2415896-am-4", "name":"Kuey Teow Goreng", "description":"Flat rice noodles with clam and sprouts", "price":7.5, "category":"Noodles", "available": true, "tags":["Spicy","Malaysian style flat noodles"] },
-            { "id":"2415896-am-5", "name":"Lempeng", "description":"Pancake with Sambal/Sugar", "price":4.5, "category":"Desserts", "available": true, "tags":["Chef's Recommend","Malaysian traditional dessert"] },
-            { "id":"2415896-am-6", "name":"Teh Tarik", "description":"Classic Malaysian milk tea", "price":2.5, "category":"Drinks", "available": true, "tags":["Sweet","Milk tea"] },
-            { "id":"2415896-am-7", "name":"Milo", "description":"Chocolate malt drink", "price":2.5, "category":"Drinks", "available": true, "tags":["Sweet","Malaysian chocolate drink"] },
-            { "id":"2415896-am-8", "name":"Teh O", "description":"Classic Malaysian tea", "price":1.5, "category":"Drinks", "available": true, "tags":["Sweet","Malaysian tea"] },
-            { "id":"2415896-am-9", "name":"Donut Susu", "description":"Milk-glazed donut", "price":0.5, "category":"Desserts", "available": true, "tags":["Chef's Recommend","Malaysian dessert"] }
-        
-        ]
-    },
-    {
-      "id": "2413672-ivory-cafe",
-      "name": "Ivory Cafe",
-      "location": "KICT, Ground Floor",
-      "openHours": "9:30 am - 10:00 pm",
-      "isOpen": true,
-      "menu": [
+    "id": "2415896-kafe-aminah",
+    "name": "Minha Cafe",
+    "location": "Mahallah Aminah",
+    "openHours": "7:00 am - 9:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2415896-am-1",
+        "name": "Nasi Goreng Kampung",
+        "description": "Fried rice with anchovies and chillies",
+        "price": 6.5,
+        "category": "Rice",
+        "available": true,
+        "tags": ["Chef's Recommend", "Malaysian style fried rice"],
+        "halalStatus": "Halal",
+        "allergens": []
+      },
+      {
+        "id": "2415896-am-2",
+        "name": "Nasi Goreng Special",
+        "description": "Fried rice with egg, cucumber, and prawn",
+        "price": 8.5,
+        "category": "Rice",
+        "available": true,
+        "tags": ["Spicy", "Malaysian style fried rice"],
+        "halalStatus": "Halal",
+        "allergens": ["eggs", "shellfish"]
+      },
+      {
+        "id": "2415896-am-3",
+        "name": "Maggi Goreng mamak",
+        "description": "Fried noodles with egg and chillies",
+        "price": 6.5,
+        "category": "Noodles",
+        "available": true,
+        "tags": ["Spicy", "Malaysian style noodles"],
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "eggs"]
+      },
+      {
+        "id": "2415896-am-4",
+        "name": "Kuey Teow Goreng",
+        "description": "Flat rice noodles with clam and sprouts",
+        "price": 7.5,
+        "category": "Noodles",
+        "available": true,
+        "tags": ["Spicy", "Malaysian style flat noodles"],
+        "halalStatus": "Halal",
+        "allergens": ["shellfish"]
+      },
+      {
+        "id": "2415896-am-5",
+        "name": "Lempeng",
+        "description": "Pancake with Sambal/Sugar",
+        "price": 4.5,
+        "category": "Desserts",
+        "available": true,
+        "tags": ["Chef's Recommend", "Malaysian traditional dessert"],
+        "halalStatus": "Halal",
+        "allergens": ["gluten"]
+      },
+      {
+        "id": "2415896-am-6",
+        "name": "Teh Tarik",
+        "description": "Classic Malaysian milk tea",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true,
+        "tags": ["Sweet", "Milk tea"],
+        "halalStatus": "Halal",
+        "allergens": ["milk"]
+      },
+      {
+        "id": "2415896-am-7",
+        "name": "Milo",
+        "description": "Chocolate malt drink",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true,
+        "tags": ["Sweet", "Malaysian chocolate drink"],
+        "halalStatus": "Halal",
+        "allergens": ["milk", "soy"]
+      },
+      {
+        "id": "2415896-am-8",
+        "name": "Teh O",
+        "description": "Classic Malaysian tea",
+        "price": 1.5,
+        "category": "Drinks",
+        "available": true,
+        "tags": ["Sweet", "Malaysian tea"],
+        "halalStatus": "Halal",
+        "allergens": []
+      },
+      {
+        "id": "2415896-am-9",
+        "name": "Donut Susu",
+        "description": "Milk-glazed donut",
+        "price": 0.5,
+        "category": "Desserts",
+        "available": true,
+        "tags": ["Chef's Recommend", "Malaysian dessert"],
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "milk", "eggs"]
+      }
+    ]
+  },
+  {
+    "id": "2413672-ivory-cafe",
+    "name": "Ivory Cafe",
+    "location": "KICT, Ground Floor",
+    "openHours": "9:30 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
       {
         "id": "2413672-m1",
         "name": "Chocolate Brownie",
@@ -225,7 +350,9 @@
         "category": "Pastries",
         "available": true,
         "popular": true,
-        "popularity": 3
+        "popularity": 3,
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "milk", "eggs"]
       },
       {
         "id": "2413672-m2",
@@ -235,7 +362,9 @@
         "category": "Pastries",
         "available": false,
         "popular": true,
-        "popularity": 2
+        "popularity": 2,
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "milk", "eggs"]
       },
       {
         "id": "2413672-m3",
@@ -244,8 +373,10 @@
         "price": 13,
         "category": "Meals",
         "available": true,
-        "popular": true,   
-        "popularity": 3 
+        "popular": true,
+        "popularity": 3,
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "milk"]
       },
       {
         "id": "2413672-m4",
@@ -255,7 +386,9 @@
         "category": "Meals",
         "available": true,
         "popular": false,
-        "popularity": 1
+        "popularity": 1,
+        "halalStatus": "Halal",
+        "allergens": ["gluten"]
       },
       {
         "id": "2413672-m5",
@@ -265,7 +398,9 @@
         "category": "Meals",
         "available": true,
         "popular": true,
-        "popularity": 3
+        "popularity": 3,
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "milk", "eggs"]
       },
       {
         "id": "2413672-m6",
@@ -275,7 +410,9 @@
         "category": "Drinks",
         "available": true,
         "popular": false,
-        "popularity": 1
+        "popularity": 1,
+        "halalStatus": "Halal",
+        "allergens": ["milk", "soy"]
       },
       {
         "id": "2413672-m7",
@@ -285,7 +422,9 @@
         "category": "Drinks",
         "available": true,
         "popular": true,
-        "popularity": 2
+        "popularity": 2,
+        "halalStatus": "Halal",
+        "allergens": ["milk"]
       },
       {
         "id": "2413672-m8",
@@ -295,9 +434,109 @@
         "category": "Drinks",
         "available": false,
         "popular": true,
-        "popularity": 3
+        "popularity": 3,
+        "halalStatus": "Halal",
+        "allergens": []
       }
     ]
-      
+  },
+  {
+    "id": "2415644-arest-cafe",
+    "name": "Arest Cafe",
+    "location": "Mahallah",
+    "openHours": "8:00 AM - 10:00 PM",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "hc-001",
+        "name": "Signature Chicken Rice",
+        "description": "A delicious chicken rice meal.",
+        "price": 7.5,
+        "category": "Rice",
+        "available": true,
+        "halalStatus": "Halal",
+        "allergens": []
+      },
+      {
+        "id": "hc-002",
+        "name": "Creamy Chicken Pasta",
+        "description": "Creamy pasta served with tender chicken.",
+        "price": 9.0,
+        "category": "Western",
+        "available": true,
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "milk"]
+      },
+      {
+        "id": "hc-003",
+        "name": "Iced Latte",
+        "description": "Freshly brewed espresso with chilled milk, served over ice.",
+        "price": 3.5,
+        "category": "Drinks",
+        "available": true,
+        "halalStatus": "Halal",
+        "allergens": ["milk"]
+      },
+      {
+        "id": "2415644-hc-004",
+        "name": "Strawberry Shortcake",
+        "description": "Soft vanilla sponge cake layered with fresh strawberries and whipped cream.",
+        "price": 8.0,
+        "category": "Desserts",
+        "available": true,
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "milk", "eggs"]
+      },
+      {
+        "id": "2415644-hc-005",
+        "name": "Kek Batik",
+        "description": "Traditional Malaysian chocolate biscuit cake with a rich chocolate layer.",
+        "price": 5.0,
+        "category": "Desserts",
+        "available": true,
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "milk"]
+      },
+      {
+        "id": "2415644-hc-006",
+        "name": "Iced Lemon Tea",
+        "description": "Refreshing chilled tea with a zesty lemon flavour.",
+        "price": 3.0,
+        "category": "Drinks",
+        "available": true,
+        "halalStatus": "Halal",
+        "allergens": []
+      },
+      {
+        "id": "2415644-hc-007",
+        "name": "Tiramisu",
+        "description": "Classic Italian dessert layered with coffee-soaked sponge, mascarpone cream and cocoa powder.",
+        "price": 9.0,
+        "category": "Desserts",
+        "available": true,
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "milk", "eggs"]
+      },
+      {
+        "id": "2415644-hc-008",
+        "name": "Wanpaku Sandwich",
+        "description": "Japanese-style colourful sandwich filled with fresh vegetables, egg and chicken.",
+        "price": 8.5,
+        "category": "Sandwiches",
+        "available": true,
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "eggs"]
+      },
+      {
+        "id": "2415644-hc-009",
+        "name": "Beef Lasagna",
+        "description": "Layers of pasta, savoury beef sauce, creamy béchamel and melted cheese.",
+        "price": 12.0,
+        "category": "Western",
+        "available": true,
+        "halalStatus": "Halal",
+        "allergens": ["gluten", "milk", "eggs"]
+      }
+    ]
   }
 ]
