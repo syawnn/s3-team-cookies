@@ -3,20 +3,31 @@ const HALAL_LABELS = {
   self_declared: "Halal (Vendor Declared)",
   not_certified: "Not Halal Certified",
   unknown: "Halal Status Unknown",
+  Halal: "Halal (Vendor Declared)",
+  "Not Halal": "Not Halal Certified",
 };
 
 export default function AllergenBadges({ item }) {
-  const halalStatus = item.halalStatus || "unknown";
-  const allergens = item.allergens || [];
+  const rawStatus = item.halalStatus || "unknown";
+
+  const halalStatus =
+    rawStatus === "Halal"
+      ? "self_declared"
+      : rawStatus === "Not Halal"
+        ? "not_certified"
+        : HALAL_LABELS[rawStatus]
+          ? rawStatus
+          : "unknown";
+
+  const allergens = Array.isArray(item.allergens)
+    ? item.allergens
+    : [];
 
   return (
     <div className="halal-allergen-info">
-      <span
-        className={`halal-badge halal-${halalStatus}`}
-        title="Halal information provided for this menu item"
-      >
+      <span className={`halal-badge halal-${halalStatus}`}>
         {halalStatus === "certified" ? "✓ " : ""}
-        {HALAL_LABELS[halalStatus] || HALAL_LABELS.unknown}
+        {HALAL_LABELS[halalStatus]}
       </span>
 
       <div className="allergen-section">
@@ -25,13 +36,18 @@ export default function AllergenBadges({ item }) {
         {allergens.length > 0 ? (
           <div className="allergen-tags">
             {allergens.map((allergen) => (
-              <span key={allergen} className="allergen-tag">
-                {allergen}
+              <span
+                key={allergen}
+                className="allergen-tag"
+              >
+                {allergen.replaceAll("_", " ")}
               </span>
             ))}
           </div>
         ) : (
-          <p className="muted">No allergen information provided.</p>
+          <p className="muted">
+            No allergen information provided.
+          </p>
         )}
       </div>
     </div>
