@@ -16,30 +16,75 @@ service cloud.firestore {
     }
 
     match /users/{uid} {
-      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
-      allow create: if signedIn() && request.auth.uid == uid;
+      allow read: if signedIn() &&
+        (request.auth.uid == uid || isAdmin());
+
+      allow create: if signedIn() &&
+        request.auth.uid == uid;
+
       allow update: if signedIn() && (
         isAdmin() ||
-        (request.auth.uid == uid && request.resource.data.role == resource.data.role)
+        (
+          request.auth.uid == uid &&
+          request.resource.data.role == resource.data.role
+        )
       );
     }
 
     match /vendors/{vendorId} {
-      allow read: if resource.data.approved == true || isAdmin() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow read: if
+        resource.data.approved == true ||
+        isAdmin() ||
+        (signedIn() && resource.data.ownerUid == request.auth.uid);
+
       allow create: if signedIn();
+
       // Queue Estimator owner 2417740
-      allow update: if isAdmin() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow update: if
+        isAdmin() ||
+        (signedIn() && resource.data.ownerUid == request.auth.uid);
+
       allow delete: if isAdmin();
 
       match /menu/{itemId} {
+
         allow read: if true;
-        allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+
+        // Halal and Allergens 2415644
+        // Allow admin and vendor owner to create menu items
+        allow create: if
+          isAdmin() ||
+          (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+
+        // Halal and Allergens 2415644
+        // Vendor owner can only update halalStatus and allergens
+        // Admin can update all menu fields
+        allow update: if
+          isAdmin() ||
+          (
+            signedIn() &&
+            vendorOwner(vendorId) == request.auth.uid &&
+            request.resource.data
+              .diff(resource.data)
+              .affectedKeys()
+              .hasOnly([
+                'halalStatus',
+                'allergens'
+              ])
+          );
+
+        // Halal and Allergens 2415644
+        // Allow admin and vendor owner to delete menu items
+        allow delete: if
+          isAdmin() ||
+          (signedIn() && vendorOwner(vendorId) == request.auth.uid);
       }
     }
 
     match /orders/{orderId} {
       // Queue Estimator owner 2417740 — signed-in users can count active orders in queue
-      allow read: if signedIn();
+      //Vendor Insights (2415896) - shop owner reads own orders for best seller & busy hours
+      allow read: if signedIn() || (signedIn() && vendorOwner(resource.data.vendorId) == request.auth.uid);
       allow create: if signedIn() && request.resource.data.studentUid == request.auth.uid;
       allow update: if signedIn() && (
         isAdmin() ||
