@@ -6,32 +6,161 @@
     "openHours": "8:00 am - 9:00 pm",
     "isOpen": true,
     "menu": [
-      {
-        "id": "2410376-m1",
-        "name": "Nasi Lemak Ayam",
-        "description": "Coconut rice with fried chicken, sambal, egg and peanuts",
-        "price": 8.5,
-        "category": "Rice",
-        "available": true
-      },
-      {
-        "id": "2410376-m2",
-        "name": "Mee Goreng Mamak",
-        "description": "Fried noodles with vegetables, egg and spicy sauce",
-        "price": 6.5,
-        "category": "Noodles",
-        "available": true
-      },
-      {
-        "id": "2410376-m3",
-        "name": "Teh Ais",
-        "description": "Iced Malaysian milk tea",
-        "price": 2.5,
-        "category": "Drinks",
-        "available": false
-      }
-    ]
+  {
+    "id": "2410376-m1",
+    "name": "Nasi Lemak Ayam",
+    "description": "Coconut rice with fried chicken, sambal, egg and peanuts",
+    "price": 8.5,
+    "category": "Rice",
+    "available": true
   },
+  {
+    "id": "2410376-m2",
+    "name": "Mee Goreng Mamak",
+    "description": "Fried noodles with vegetables, egg and spicy sauce",
+    "price": 6.5,
+    "category": "Noodles",
+    "available": true
+  },
+  {
+    "id": "2410376-m3",
+    "name": "Teh Ais",
+    "description": "Iced Malaysian milk tea",
+    "price": 2.5,
+    "category": "Drinks",
+    "available": false
+  },
+  {
+    "id": "2410376-m4",
+    "name": "Crispy Chicken Chop",
+    "description": "Crispy chicken chop with black pepper sauce, fries and coleslaw",
+    "price": 14.9,
+    "category": "Western",
+    "available": true
+  },
+  {
+    "id": "2410376-m5",
+    "name": "Grilled Black Pepper Chicken",
+    "description": "Grilled chicken with black pepper sauce, mashed potatoes and vegetables",
+    "price": 16.9,
+    "category": "Western",
+    "available": true
+  },
+  {
+    "id": "2410376-m6",
+    "name": "Creamy Chicken Carbonara",
+    "description": "Spaghetti in creamy sauce with chicken, mushrooms and parmesan",
+    "price": 12.9,
+    "category": "Pasta",
+    "available": true
+  },
+  {
+    "id": "2410376-m7",
+    "name": "Spicy Chicken Aglio Olio",
+    "description": "Spaghetti tossed with olive oil, garlic, chilli flakes and chicken",
+    "price": 11.9,
+    "category": "Pasta",
+    "available": true
+  },
+  {
+    "id": "2410376-m8",
+    "name": "Crispy Chicken Burger",
+    "description": "Crispy chicken burger with cheese, lettuce and house sauce, served with fries",
+    "price": 10.9,
+    "category": "Burgers",
+    "available": true
+  },
+  {
+    "id": "2410376-m9",
+    "name": "Cheesy Loaded Fries",
+    "description": "Golden fries topped with cheese sauce, mayonnaise and spring onions",
+    "price": 7.9,
+    "category": "Snacks",
+    "available": true
+  },
+  {
+    "id": "2410376-m10",
+    "name": "Chicken Nuggets",
+    "description": "Six crispy chicken nuggets served with chilli sauce",
+    "price": 6.9,
+    "category": "Snacks",
+    "available": true
+  },
+  {
+    "id": "2410376-m11",
+    "name": "Chocolate Brownie",
+    "description": "Rich chocolate brownie topped with chocolate drizzle",
+    "price": 6.5,
+    "category": "Desserts",
+    "available": true
+  },
+  {
+    "id": "2410376-m12",
+    "name": "Strawberry Waffle",
+    "description": "Freshly baked waffle with strawberries, whipped cream and strawberry sauce",
+    "price": 8.9,
+    "category": "Desserts",
+    "available": true
+  },
+  {
+    "id": "2410376-m13",
+    "name": "Iced Matcha Latte",
+    "description": "Smooth matcha blended with fresh milk and served over ice",
+    "price": 8.9,
+    "category": "Matcha",
+    "available": true
+  },
+  {
+    "id": "2410376-m14",
+    "name": "Strawberry Matcha Latte",
+    "description": "Layered strawberry puree, fresh milk and matcha over ice",
+    "price": 10.9,
+    "category": "Matcha",
+    "available": true
+  },
+  {
+    "id": "2410376-m15",
+    "name": "Vanilla Matcha Latte",
+    "description": "Iced matcha latte with a sweet vanilla flavour",
+    "price": 9.9,
+    "category": "Matcha",
+    "available": true
+  },
+  {
+    "id": "2410376-m16",
+    "name": "Iced Latte",
+    "description": "Espresso with fresh milk, served over ice",
+    "price": 7.9,
+    "category": "Coffee",
+    "available": true
+  },
+  {
+    "id": "2410376-m17",
+    "name": "Caramel Latte",
+    "description": "Iced espresso and fresh milk with caramel syrup and drizzle",
+    "price": 9.9,
+    "category": "Coffee",
+    "available": true
+  },
+  {
+    "id": "2410376-m18",
+    "name": "Iced Chocolate",
+    "description": "Rich chocolate mixed with fresh milk and served over ice",
+    "price": 7.9,
+    "category": "Drinks",
+    "available": true
+  },
+  {
+    "id": "2410376-m19",
+    "name": "Peach Iced Tea",
+    "description": "Refreshing iced tea with sweet peach flavour",
+    "price": 5.9,
+    "category": "Drinks",
+    "available": true
+  }
+]
+  },
+  
   {
     "id": "2417740-mamak-mia",
     "name": "Mamak Mia",
