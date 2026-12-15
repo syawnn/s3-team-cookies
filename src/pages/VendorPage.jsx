@@ -5,6 +5,7 @@ import MenuList from "../components/MenuList.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
 import QueueBadge from "../features/queue-estimator/QueueBadge.jsx";
 import PrepTimeEditor from "../features/queue-estimator/PrepTimeEditor.jsx";
+import VendorInsights from "../features/vendorInsights/VendorInsights.jsx";
 import HalalAllergenEditor from "../features/halal-allergens/HalalAllergenEditor.jsx";
 
 // The :id part of /vendor/:id arrives through useParams().
@@ -70,6 +71,11 @@ function VendorPage() {
         />
       )}
 
+      {/* Vendor Insights (Feature #6 - 2415896)*/}
+      {user?.uid && user.uid === vendor.ownerUid && (
+        <VendorInsights vendorId={vendor.id} vendorName={vendor.name} />
+      )}
+      
       {/* Halal & Allergens - Hannah's Feature */}
       {isVendorOwner && (
         <div className="halal-vendor-editor">
@@ -93,7 +99,11 @@ function VendorPage() {
       )}
 
       {/* Menu and Allergen Filtering */}
-      <MenuList items={vendor.menu || []} />
+      <MenuList
+        items={vendor.menu || []}
+        isOpen={vendor.isOpen !== false}
+        onAdd={(item) => addToCart(item, vendor.id, vendor.name)}
+      />
     </section>
   );
 }
