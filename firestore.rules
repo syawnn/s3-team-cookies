@@ -29,6 +29,11 @@ service cloud.firestore {
           request.resource.data.role == resource.data.role
         )
       );
+
+      //Favourites 2413672
+      match/favourites/{favouriteId}{
+      allow read, write: if signedIn() && request.auth.id == uid;
+      }
     }
 
     match /vendors/{vendorId} {

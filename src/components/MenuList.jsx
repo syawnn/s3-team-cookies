@@ -3,10 +3,14 @@ import { useState } from "react";
 import MenuItemCard from "./MenuItemCard.jsx";
 import { useCart } from "../hooks/useCart.js";
 import AllergenFilter from "../features/halal-allergens/AllergenFilter.jsx";
+import { useFavourites } from "../features/favourites/useFavourites.js";
+import { useAuth } from "../hooks/useAuth.js";
 
-function MenuList({ items = [] }) {
+function MenuList({ items = [] }, vendorId) {
   const { addToCart } = useCart();
   const [excludedAllergens, setExcludedAllergens] = useState([]);
+  const { user } = useAuth();
+  const favourites = useFavourites(user?.uid, vendorId);
 
   const filteredItems = items.filter((item) => {
     const allergens = (item.allergens || []).map((a) =>
@@ -20,6 +24,7 @@ function MenuList({ items = [] }) {
 
   return (
     <div>
+      {user && favourites.error && <p role="alert">{favourites.error}</p>}
       <AllergenFilter onFilter={setExcludedAllergens} />
 
       {filteredItems.length === 0 ? (
@@ -33,6 +38,12 @@ function MenuList({ items = [] }) {
               key={item.id}
               item={item}
               onAdd={addToCart}
+              isFavourite={favourites.isFavourite(item.id)}
+              onToggleFavourite={
+                user && favourites.ready
+                ? () => favourites.toggleFavourite(item.id)
+                : undefined
+              }
             />
           ))}
         </div>
