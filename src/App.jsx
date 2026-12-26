@@ -10,6 +10,9 @@ import OrdersPage from './pages/OrdersPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import RoleRoute from './components/RoleRoute.jsx'
+import AdminPage from './pages/AdminPage.jsx'
+import SeedOwnShopPage from './pages/SeedOwnShopPage.jsx'
 
 function App() {
   return (
@@ -26,6 +29,10 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+              </Route>
+              <Route element={<RoleRoute role="admin" />}>
+                <Route path="admin" element={<AdminPage />} />
+                <Route path="admin/seed" element={<SeedOwnShopPage />} />
               </Route>
               <Route path="*" element={<NotFoundPage />} />
             </Route>

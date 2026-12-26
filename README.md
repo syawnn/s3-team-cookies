@@ -37,7 +37,7 @@ A groupmate reviews the changes before merging.
 
 ## Firebase 
 
-Firebase project: To be configured.  
+Firebase project: s3-team-cookies
 
 ## Live Website
 
