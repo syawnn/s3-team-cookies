@@ -9,17 +9,6 @@ function MenuItemCard({ item, onAdd, isFavourite, onToggleFavourite }) {
 
       <p className="tag">{item.category}</p>
       <h3>{item.name}</h3>
-      {onToggleFavourite && (
-        <button
-          type="button"
-          className="btn"
-          aria-label={`Favourite ${item.name}`}
-          aria-pressed={isFavourite}
-          onClick={onToggleFavourite}
-        >
-          <span aria-hidden="true">{isFavourite ? "♥" : "♡"}</span>
-        </button>
-      )}
       <p className="muted">{item.description}</p>
 
       <AllergenBadges item={item} />
@@ -35,6 +24,18 @@ function MenuItemCard({ item, onAdd, isFavourite, onToggleFavourite }) {
       >
         {item.available ? "Add to cart" : "Sold out"}
       </button>
+      {onToggleFavourite && (
+        <button
+          type="button"
+          className="btn"
+          style={{ marginTop: "8px" }}
+          aria-label={`Favourite ${item.name}`}
+          aria-pressed={isFavourite}
+          onClick={onToggleFavourite}
+        >
+          <span aria-hidden="true">{isFavourite ? "♥" : "♡"}</span>
+        </button>
+      )}
     </article>
   );
 }

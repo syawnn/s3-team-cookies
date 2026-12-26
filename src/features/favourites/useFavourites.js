@@ -2,7 +2,7 @@
 // Owner: 2413672
 
 import { useEffect, useState } from "react";
-import { collection, onSnapshot, query, where } from "firebase/firestore";
+import { collection, deleteDoc, doc, onSnapshot, setDoc } from "firebase/firestore";
 import { db } from "../../firebase.js"; 
 
 function favouriteId(vendorId, itemId) {

@@ -30,9 +30,9 @@ service cloud.firestore {
         )
       );
 
-      //Favourites 2413672
-      match /favourites/{favouriteId}{
-      allow read, write: if signedIn() && request.auth.id == uid;
+      // Favourites 2413672
+      match /favourites/{favouriteId} {
+        allow read, write: if signedIn() && request.auth.uid == uid;
       }
     }
 
