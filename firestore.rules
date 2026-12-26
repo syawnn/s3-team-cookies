@@ -1,4 +1,5 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -8,20 +9,26 @@ service cloud.firestore {
 
     function isAdmin() {
       return signedIn() &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+        get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.role == 'admin';
     }
 
     function vendorOwner(vendorId) {
-      return get(/databases/$(database)/documents/vendors/$(vendorId)).data.ownerUid;
+      return get(
+        /databases/$(database)/documents/vendors/$(vendorId)
+      ).data.ownerUid;
     }
 
     match /users/{uid} {
-      allow read: if signedIn() &&
-        (request.auth.uid == uid || isAdmin());
+      allow read: if signedIn() && (
+        request.auth.uid == uid ||
+        isAdmin()
+      );
 
       allow create: if signedIn() &&
         request.auth.uid == uid &&
-        request.resource.data.role == 'student';  
+        request.resource.data.role == 'student';
 
       allow update: if signedIn() && (
         isAdmin() ||
@@ -31,9 +38,11 @@ service cloud.firestore {
         )
       );
 
-      // Favourites 2413672
+      // Favourites
+      // Owner: 2413672
       match /favourites/{favouriteId} {
-        allow read, write: if signedIn() && request.auth.uid == uid;
+        allow read, write: if signedIn() &&
+          request.auth.uid == uid;
       }
     }
 
@@ -41,30 +50,92 @@ service cloud.firestore {
       allow read: if
         resource.data.approved == true ||
         isAdmin() ||
-        (signedIn() && resource.data.ownerUid == request.auth.uid);
+        (
+          signedIn() &&
+          resource.data.ownerUid == request.auth.uid
+        );
 
       allow create: if signedIn();
 
-      // Queue Estimator owner 2417740
+      // Queue Estimator
+      // Owner: 2417740
       allow update: if
         isAdmin() ||
-        (signedIn() && resource.data.ownerUid == request.auth.uid);
+        (
+          signedIn() &&
+          resource.data.ownerUid == request.auth.uid
+        );
 
       allow delete: if isAdmin();
 
-      match /menu/{itemId} {
+      // Ratings and Reviews
+      // Owner: 2410376
+      match /reviews/{studentUid} {
+        function approvedShop() {
+          return get(
+            /databases/$(database)/documents/vendors/$(vendorId)
+          ).data.approved == true;
+        }
 
+        function isReviewAuthor() {
+          return signedIn() &&
+            request.auth.uid == studentUid &&
+            get(
+              /databases/$(database)/documents/users/$(request.auth.uid)
+            ).data.role == 'student';
+        }
+
+        function validReview() {
+          let review = request.resource.data;
+
+          return review.keys().hasAll([
+              'studentUid',
+              'rating',
+              'comment',
+              'updatedAt'
+            ]) &&
+            review.keys().hasOnly([
+              'studentUid',
+              'rating',
+              'comment',
+              'updatedAt'
+            ]) &&
+            review.studentUid == studentUid &&
+            review.rating is int &&
+            review.rating >= 1 &&
+            review.rating <= 5 &&
+            review.comment is string &&
+            review.comment.size() >= 3 &&
+            review.comment.size() <= 500 &&
+            review.updatedAt == request.time;
+        }
+
+        allow read: if approvedShop();
+
+        allow create, update: if
+          approvedShop() &&
+          isReviewAuthor() &&
+          validReview();
+
+        allow delete: if signedIn() &&
+          request.auth.uid == studentUid;
+      }
+
+      // Halal and Allergens
+      // Owner: 2415644
+      match /menu/{itemId} {
         allow read: if true;
 
-        // Halal and Allergens 2415644
-        // Allow admin and vendor owner to create menu items
+        // Admin and shop owner can create menu items.
         allow create: if
           isAdmin() ||
-          (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+          (
+            signedIn() &&
+            vendorOwner(vendorId) == request.auth.uid
+          );
 
-        // Halal and Allergens 2415644
-        // Vendor owner can only update halalStatus and allergens
-        // Admin can update all menu fields
+        // Shop owner can update halalStatus and allergens only.
+        // Admin can update all menu fields.
         allow update: if
           isAdmin() ||
           (
@@ -79,19 +150,32 @@ service cloud.firestore {
               ])
           );
 
-        // Halal and Allergens 2415644
-        // Allow admin and vendor owner to delete menu items
+        // Admin and shop owner can delete menu items.
         allow delete: if
           isAdmin() ||
-          (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+          (
+            signedIn() &&
+            vendorOwner(vendorId) == request.auth.uid
+          );
       }
     }
 
     match /orders/{orderId} {
-      // Queue Estimator owner 2417740 — signed-in users can count active orders in queue
-      //Vendor Insights (2415896) - shop owner reads own orders for best seller & busy hours
-      allow read: if signedIn() || (signedIn() && vendorOwner(resource.data.vendorId) == request.auth.uid);
-      allow create: if signedIn() && request.resource.data.studentUid == request.auth.uid;
+      // Queue Estimator — Owner: 2417740
+      // Signed-in users can count active orders.
+      //
+      // Vendor Insights — Owner: 2415896
+      // Shop owner reads orders for best sellers and busy hours.
+      allow read: if
+        signedIn() ||
+        (
+          signedIn() &&
+          vendorOwner(resource.data.vendorId) == request.auth.uid
+        );
+
+      allow create: if signedIn() &&
+        request.resource.data.studentUid == request.auth.uid;
+
       allow update: if signedIn() && (
         isAdmin() ||
         vendorOwner(resource.data.vendorId) == request.auth.uid ||
