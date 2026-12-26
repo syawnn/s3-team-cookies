@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import MenuItemCard from "./MenuItemCard.jsx";
 import { useCart } from "../hooks/useCart.js";
@@ -6,7 +5,7 @@ import AllergenFilter from "../features/halal-allergens/AllergenFilter.jsx";
 import { useFavourites } from "../features/favourites/useFavourites.js";
 import { useAuth } from "../hooks/useAuth.js";
 
-function MenuList({ items = [] }, vendorId) {
+function MenuList({ items = [], vendorId }) {
   const { addToCart } = useCart();
   const [excludedAllergens, setExcludedAllergens] = useState([]);
   const { user } = useAuth();

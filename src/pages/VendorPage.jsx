@@ -7,6 +7,7 @@ import QueueBadge from "../features/queue-estimator/QueueBadge.jsx";
 import PrepTimeEditor from "../features/queue-estimator/PrepTimeEditor.jsx";
 import VendorInsights from "../features/vendorInsights/VendorInsights.jsx";
 import HalalAllergenEditor from "../features/halal-allergens/HalalAllergenEditor.jsx";
+import FavouritesSection from "../features/favourites/FavouritesSection.jsx";
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
@@ -64,6 +65,8 @@ function VendorPage() {
         prepMinutes={vendor.prepMinutes}
       />
 
+      <FavouritesSection vendorId={vendor.id} items={vendor.menu || []} />
+
       {isVendorOwner && (
         <PrepTimeEditor
           vendorId={vendor.id}
@@ -75,7 +78,7 @@ function VendorPage() {
       {user?.uid && user.uid === vendor.ownerUid && (
         <VendorInsights vendorId={vendor.id} vendorName={vendor.name} />
       )}
-      
+
       {/* Halal & Allergens - Hannah's Feature */}
       {isVendorOwner && (
         <div className="halal-vendor-editor">
