@@ -9,6 +9,7 @@ import {
   saveReview,
   subscribeToReviews,
 } from "./reviewsService.js";
+import "./RatingsSection.css";
 
 function ReviewForm({ vendorId, user, existingReview }) {
   const [rating, setRating] = useState(existingReview?.rating ?? 5);
@@ -53,7 +54,7 @@ function ReviewForm({ vendorId, user, existingReview }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="card">
+    <form onSubmit={handleSubmit} className="card ratings-form">
       <h4>{existingReview ? "Edit your review" : "Write a review"}</h4>
 
       <fieldset disabled={busy}>
@@ -182,12 +183,15 @@ export default function RatingsSection({ vendorId }) {
       )}
 
       {sortedReviews.map((review) => (
-        <article className="card" key={review.id}>
+        <article className="card ratings-review" key={review.id}>
           <h4>
             {review.id === user?.uid ? "Your review" : "Student review"}
           </h4>
 
-          <p aria-label={`${review.rating} out of 5 stars`}>
+          <p
+            className="ratings-stars"
+            aria-label={`${review.rating} out of 5 stars`}
+          >
             {"★".repeat(review.rating)}
             {"☆".repeat(5 - review.rating)}
           </p>
