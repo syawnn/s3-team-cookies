@@ -103,6 +103,7 @@ function VendorPage() {
         items={vendor.menu || []}
         isOpen={vendor.isOpen !== false}
         onAdd={(item) => addToCart(item, vendor.id, vendor.name)}
+        vendorId={vendor.id}
       />
     </section>
   );
