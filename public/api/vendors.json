@@ -14,7 +14,10 @@
         "category": "Rice",
         "available": true,
         "halalStatus": "Halal",
-        "allergens": ["eggs", "peanuts"]
+        "allergens": [
+          "eggs",
+          "peanuts"
+        ]
       },
       {
         "id": "2410376-m2",
@@ -24,7 +27,10 @@
         "category": "Noodles",
         "available": true,
         "halalStatus": "Halal",
-        "allergens": ["gluten", "eggs"]
+        "allergens": [
+          "gluten",
+          "eggs"
+        ]
       },
       {
         "id": "2410376-m3",
@@ -34,7 +40,137 @@
         "category": "Drinks",
         "available": false,
         "halalStatus": "Halal",
-        "allergens": ["milk"]
+        "allergens": [
+          "milk"
+        ]
+      },
+      {
+        "id": "2410376-m4",
+        "name": "Crispy Chicken Chop",
+        "description": "Crispy chicken chop with black pepper sauce, fries and coleslaw",
+        "price": 14.9,
+        "category": "Western",
+        "available": true
+      },
+      {
+        "id": "2410376-m5",
+        "name": "Grilled Black Pepper Chicken",
+        "description": "Grilled chicken with black pepper sauce, mashed potatoes and vegetables",
+        "price": 16.9,
+        "category": "Western",
+        "available": true
+      },
+      {
+        "id": "2410376-m6",
+        "name": "Creamy Chicken Carbonara",
+        "description": "Spaghetti in creamy sauce with chicken, mushrooms and parmesan",
+        "price": 12.9,
+        "category": "Pasta",
+        "available": true
+      },
+      {
+        "id": "2410376-m7",
+        "name": "Spicy Chicken Aglio Olio",
+        "description": "Spaghetti tossed with olive oil, garlic, chilli flakes and chicken",
+        "price": 11.9,
+        "category": "Pasta",
+        "available": true
+      },
+      {
+        "id": "2410376-m8",
+        "name": "Crispy Chicken Burger",
+        "description": "Crispy chicken burger with cheese, lettuce and house sauce, served with fries",
+        "price": 10.9,
+        "category": "Burgers",
+        "available": true
+      },
+      {
+        "id": "2410376-m9",
+        "name": "Cheesy Loaded Fries",
+        "description": "Golden fries topped with cheese sauce, mayonnaise and spring onions",
+        "price": 7.9,
+        "category": "Snacks",
+        "available": true
+      },
+      {
+        "id": "2410376-m10",
+        "name": "Chicken Nuggets",
+        "description": "Six crispy chicken nuggets served with chilli sauce",
+        "price": 6.9,
+        "category": "Snacks",
+        "available": true
+      },
+      {
+        "id": "2410376-m11",
+        "name": "Chocolate Brownie",
+        "description": "Rich chocolate brownie topped with chocolate drizzle",
+        "price": 6.5,
+        "category": "Desserts",
+        "available": true
+      },
+      {
+        "id": "2410376-m12",
+        "name": "Strawberry Waffle",
+        "description": "Freshly baked waffle with strawberries, whipped cream and strawberry sauce",
+        "price": 8.9,
+        "category": "Desserts",
+        "available": true
+      },
+      {
+        "id": "2410376-m13",
+        "name": "Iced Matcha Latte",
+        "description": "Smooth matcha blended with fresh milk and served over ice",
+        "price": 8.9,
+        "category": "Matcha",
+        "available": true
+      },
+      {
+        "id": "2410376-m14",
+        "name": "Strawberry Matcha Latte",
+        "description": "Layered strawberry puree, fresh milk and matcha over ice",
+        "price": 10.9,
+        "category": "Matcha",
+        "available": true
+      },
+      {
+        "id": "2410376-m15",
+        "name": "Vanilla Matcha Latte",
+        "description": "Iced matcha latte with a sweet vanilla flavour",
+        "price": 9.9,
+        "category": "Matcha",
+        "available": true
+      },
+      {
+        "id": "2410376-m16",
+        "name": "Iced Latte",
+        "description": "Espresso with fresh milk, served over ice",
+        "price": 7.9,
+        "category": "Coffee",
+        "available": true
+      },
+      {
+        "id": "2410376-m17",
+        "name": "Caramel Latte",
+        "description": "Iced espresso and fresh milk with caramel syrup and drizzle",
+        "price": 9.9,
+        "category": "Coffee",
+        "available": true
+      },
+      {
+        "id": "2410376-m18",
+        "name": "Iced Chocolate",
+        "description": "Rich chocolate mixed with fresh milk and served over ice",
+        "price": 7.9,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2410376-m19",
+        "name": "Peach Iced Tea",
+        "description": "Refreshing iced tea with sweet peach flavour",
+        "price": 5.9,
+        "category": "Drinks",
+        "available": true
       }
     ]
   },
@@ -53,9 +189,16 @@
         "category": "Bread",
         "popular": true,
         "available": true,
-        "keywords": ["roti", "canai", "bread", "curry"],
+        "keywords": [
+          "roti",
+          "canai",
+          "bread",
+          "curry"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["gluten"]
+        "allergens": [
+          "gluten"
+        ]
       },
       {
         "id": "2417740-m2",
@@ -65,9 +208,17 @@
         "category": "Beverage",
         "popular": true,
         "available": true,
-        "keywords": ["teh", "tarik", "tea", "milk", "beverage"],
+        "keywords": [
+          "teh",
+          "tarik",
+          "tea",
+          "milk",
+          "beverage"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["milk"]
+        "allergens": [
+          "milk"
+        ]
       },
       {
         "id": "2417740-m3",
@@ -77,9 +228,17 @@
         "category": "Noodles",
         "popular": false,
         "available": true,
-        "keywords": ["mee", "goreng", "mamak", "noodles", "fried"],
+        "keywords": [
+          "mee",
+          "goreng",
+          "mamak",
+          "noodles",
+          "fried"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["gluten"]
+        "allergens": [
+          "gluten"
+        ]
       },
       {
         "id": "2417740-m4",
@@ -89,9 +248,16 @@
         "category": "Bread",
         "popular": true,
         "available": false,
-        "keywords": ["cheese", "naan", "bread"],
+        "keywords": [
+          "cheese",
+          "naan",
+          "bread"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["gluten", "milk"]
+        "allergens": [
+          "gluten",
+          "milk"
+        ]
       },
       {
         "id": "2417740-m5",
@@ -101,7 +267,11 @@
         "category": "Beverage",
         "popular": false,
         "available": true,
-        "keywords": ["kopi", "coffee", "beverage"],
+        "keywords": [
+          "kopi",
+          "coffee",
+          "beverage"
+        ],
         "halalStatus": "Halal",
         "allergens": []
       },
@@ -113,9 +283,17 @@
         "category": "Noodles",
         "popular": false,
         "available": false,
-        "keywords": ["rojak", "mee", "noodles", "peanut"],
+        "keywords": [
+          "rojak",
+          "mee",
+          "noodles",
+          "peanut"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["gluten", "peanuts"]
+        "allergens": [
+          "gluten",
+          "peanuts"
+        ]
       },
       {
         "id": "2417740-m7",
@@ -125,7 +303,13 @@
         "category": "Rice",
         "popular": true,
         "available": true,
-        "keywords": ["nasi", "goreng", "kampung", "rice", "fried"],
+        "keywords": [
+          "nasi",
+          "goreng",
+          "kampung",
+          "rice",
+          "fried"
+        ],
         "halalStatus": "Halal",
         "allergens": []
       },
@@ -137,7 +321,12 @@
         "category": "Dessert",
         "popular": true,
         "available": true,
-        "keywords": ["cendol", "dessert", "coconut", "iced"],
+        "keywords": [
+          "cendol",
+          "dessert",
+          "coconut",
+          "iced"
+        ],
         "halalStatus": "Halal",
         "allergens": []
       },
@@ -149,9 +338,18 @@
         "category": "Rice",
         "popular": false,
         "available": true,
-        "keywords": ["nasi", "lemak", "rice", "sambal", "egg"],
+        "keywords": [
+          "nasi",
+          "lemak",
+          "rice",
+          "sambal",
+          "egg"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["peanuts", "eggs"]
+        "allergens": [
+          "peanuts",
+          "eggs"
+        ]
       },
       {
         "id": "2417740-m10",
@@ -161,7 +359,14 @@
         "category": "Dessert",
         "popular": false,
         "available": false,
-        "keywords": ["abc", "ais", "batu", "campur", "dessert", "ice"],
+        "keywords": [
+          "abc",
+          "ais",
+          "batu",
+          "campur",
+          "dessert",
+          "ice"
+        ],
         "halalStatus": "Halal",
         "allergens": []
       },
@@ -173,9 +378,17 @@
         "category": "Noodles",
         "popular": false,
         "available": true,
-        "keywords": ["maggi", "goreng", "noodles", "fried"],
+        "keywords": [
+          "maggi",
+          "goreng",
+          "noodles",
+          "fried"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["gluten", "eggs"]
+        "allergens": [
+          "gluten",
+          "eggs"
+        ]
       },
       {
         "id": "2417740-m12",
@@ -185,9 +398,18 @@
         "category": "Bread",
         "popular": false,
         "available": true,
-        "keywords": ["roti", "telur", "egg", "bread", "curry"],
+        "keywords": [
+          "roti",
+          "telur",
+          "egg",
+          "bread",
+          "curry"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["gluten", "eggs"]
+        "allergens": [
+          "gluten",
+          "eggs"
+        ]
       },
       {
         "id": "2417740-m13",
@@ -197,9 +419,18 @@
         "category": "Beverage",
         "popular": false,
         "available": true,
-        "keywords": ["milo", "ais", "iced", "chocolate", "beverage"],
+        "keywords": [
+          "milo",
+          "ais",
+          "iced",
+          "chocolate",
+          "beverage"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["milk", "soy"]
+        "allergens": [
+          "milk",
+          "soy"
+        ]
       },
       {
         "id": "2417740-m14",
@@ -209,7 +440,14 @@
         "category": "Rice",
         "popular": false,
         "available": true,
-        "keywords": ["nasi", "ayam", "goreng", "rice", "chicken", "fried"],
+        "keywords": [
+          "nasi",
+          "ayam",
+          "goreng",
+          "rice",
+          "chicken",
+          "fried"
+        ],
         "halalStatus": "Halal",
         "allergens": []
       },
@@ -221,9 +459,16 @@
         "category": "Side Dish",
         "popular": false,
         "available": true,
-        "keywords": ["telur", "mata", "egg", "side"],
+        "keywords": [
+          "telur",
+          "mata",
+          "egg",
+          "side"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["eggs"]
+        "allergens": [
+          "eggs"
+        ]
       }
     ]
   },
@@ -242,7 +487,10 @@
         "price": 6.5,
         "category": "Rice",
         "available": true,
-        "tags": ["Chef's Recommend", "Malaysian style fried rice"],
+        "tags": [
+          "Chef's Recommend",
+          "Malaysian style fried rice"
+        ],
         "halalStatus": "Halal",
         "allergens": []
       },
@@ -253,9 +501,15 @@
         "price": 8.5,
         "category": "Rice",
         "available": true,
-        "tags": ["Spicy", "Malaysian style fried rice"],
+        "tags": [
+          "Spicy",
+          "Malaysian style fried rice"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["eggs", "shellfish"]
+        "allergens": [
+          "eggs",
+          "shellfish"
+        ]
       },
       {
         "id": "2415896-am-3",
@@ -264,9 +518,15 @@
         "price": 6.5,
         "category": "Noodles",
         "available": true,
-        "tags": ["Spicy", "Malaysian style noodles"],
+        "tags": [
+          "Spicy",
+          "Malaysian style noodles"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["gluten", "eggs"]
+        "allergens": [
+          "gluten",
+          "eggs"
+        ]
       },
       {
         "id": "2415896-am-4",
@@ -275,9 +535,14 @@
         "price": 7.5,
         "category": "Noodles",
         "available": true,
-        "tags": ["Spicy", "Malaysian style flat noodles"],
+        "tags": [
+          "Spicy",
+          "Malaysian style flat noodles"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["shellfish"]
+        "allergens": [
+          "shellfish"
+        ]
       },
       {
         "id": "2415896-am-5",
@@ -286,9 +551,14 @@
         "price": 4.5,
         "category": "Desserts",
         "available": true,
-        "tags": ["Chef's Recommend", "Malaysian traditional dessert"],
+        "tags": [
+          "Chef's Recommend",
+          "Malaysian traditional dessert"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["gluten"]
+        "allergens": [
+          "gluten"
+        ]
       },
       {
         "id": "2415896-am-6",
@@ -297,9 +567,14 @@
         "price": 2.5,
         "category": "Drinks",
         "available": true,
-        "tags": ["Sweet", "Milk tea"],
+        "tags": [
+          "Sweet",
+          "Milk tea"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["milk"]
+        "allergens": [
+          "milk"
+        ]
       },
       {
         "id": "2415896-am-7",
@@ -308,9 +583,15 @@
         "price": 2.5,
         "category": "Drinks",
         "available": true,
-        "tags": ["Sweet", "Malaysian chocolate drink"],
+        "tags": [
+          "Sweet",
+          "Malaysian chocolate drink"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["milk", "soy"]
+        "allergens": [
+          "milk",
+          "soy"
+        ]
       },
       {
         "id": "2415896-am-8",
@@ -319,7 +600,10 @@
         "price": 1.5,
         "category": "Drinks",
         "available": true,
-        "tags": ["Sweet", "Malaysian tea"],
+        "tags": [
+          "Sweet",
+          "Malaysian tea"
+        ],
         "halalStatus": "Halal",
         "allergens": []
       },
@@ -330,9 +614,16 @@
         "price": 0.5,
         "category": "Desserts",
         "available": true,
-        "tags": ["Chef's Recommend", "Malaysian dessert"],
+        "tags": [
+          "Chef's Recommend",
+          "Malaysian dessert"
+        ],
         "halalStatus": "Halal",
-        "allergens": ["gluten", "milk", "eggs"]
+        "allergens": [
+          "gluten",
+          "milk",
+          "eggs"
+        ]
       }
     ]
   },
@@ -353,7 +644,11 @@
         "popular": true,
         "popularity": 3,
         "halalStatus": "Halal",
-        "allergens": ["gluten", "milk", "eggs"]
+        "allergens": [
+          "gluten",
+          "milk",
+          "eggs"
+        ]
       },
       {
         "id": "2413672-m2",
@@ -365,7 +660,11 @@
         "popular": true,
         "popularity": 2,
         "halalStatus": "Halal",
-        "allergens": ["gluten", "milk", "eggs"]
+        "allergens": [
+          "gluten",
+          "milk",
+          "eggs"
+        ]
       },
       {
         "id": "2413672-m3",
@@ -377,7 +676,10 @@
         "popular": true,
         "popularity": 3,
         "halalStatus": "Halal",
-        "allergens": ["gluten", "milk"]
+        "allergens": [
+          "gluten",
+          "milk"
+        ]
       },
       {
         "id": "2413672-m4",
@@ -389,7 +691,9 @@
         "popular": false,
         "popularity": 1,
         "halalStatus": "Halal",
-        "allergens": ["gluten"]
+        "allergens": [
+          "gluten"
+        ]
       },
       {
         "id": "2413672-m5",
@@ -401,7 +705,11 @@
         "popular": true,
         "popularity": 3,
         "halalStatus": "Halal",
-        "allergens": ["gluten", "milk", "eggs"]
+        "allergens": [
+          "gluten",
+          "milk",
+          "eggs"
+        ]
       },
       {
         "id": "2413672-m6",
@@ -413,7 +721,10 @@
         "popular": false,
         "popularity": 1,
         "halalStatus": "Halal",
-        "allergens": ["milk", "soy"]
+        "allergens": [
+          "milk",
+          "soy"
+        ]
       },
       {
         "id": "2413672-m7",
@@ -425,7 +736,9 @@
         "popular": true,
         "popularity": 2,
         "halalStatus": "Halal",
-        "allergens": ["milk"]
+        "allergens": [
+          "milk"
+        ]
       },
       {
         "id": "2413672-m8",
@@ -466,7 +779,10 @@
         "category": "Western",
         "available": true,
         "halalStatus": "Halal",
-        "allergens": ["gluten", "milk"]
+        "allergens": [
+          "gluten",
+          "milk"
+        ]
       },
       {
         "id": "hc-003",
@@ -476,7 +792,9 @@
         "category": "Drinks",
         "available": true,
         "halalStatus": "Halal",
-        "allergens": ["milk"]
+        "allergens": [
+          "milk"
+        ]
       },
       {
         "id": "2415644-hc-004",
@@ -486,7 +804,11 @@
         "category": "Desserts",
         "available": true,
         "halalStatus": "Halal",
-        "allergens": ["gluten", "milk", "eggs"]
+        "allergens": [
+          "gluten",
+          "milk",
+          "eggs"
+        ]
       },
       {
         "id": "2415644-hc-005",
@@ -496,7 +818,10 @@
         "category": "Desserts",
         "available": true,
         "halalStatus": "Halal",
-        "allergens": ["gluten", "milk"]
+        "allergens": [
+          "gluten",
+          "milk"
+        ]
       },
       {
         "id": "2415644-hc-006",
@@ -516,7 +841,11 @@
         "category": "Desserts",
         "available": true,
         "halalStatus": "Halal",
-        "allergens": ["gluten", "milk", "eggs"]
+        "allergens": [
+          "gluten",
+          "milk",
+          "eggs"
+        ]
       },
       {
         "id": "2415644-hc-008",
@@ -526,7 +855,10 @@
         "category": "Sandwiches",
         "available": true,
         "halalStatus": "Halal",
-        "allergens": ["gluten", "eggs"]
+        "allergens": [
+          "gluten",
+          "eggs"
+        ]
       },
       {
         "id": "2415644-hc-009",
@@ -536,7 +868,11 @@
         "category": "Western",
         "available": true,
         "halalStatus": "Halal",
-        "allergens": ["gluten", "milk", "eggs"]
+        "allergens": [
+          "gluten",
+          "milk",
+          "eggs"
+        ]
       }
     ]
   }

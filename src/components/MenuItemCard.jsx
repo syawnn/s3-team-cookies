@@ -1,6 +1,6 @@
 import AllergenBadges from "../features/halal-allergens/AllergenBadges.jsx";
 
-function MenuItemCard({ item, onAdd }) {
+function MenuItemCard({ item, onAdd, isFavourite, onToggleFavourite }) {
   return (
     <article className="card menu-card">
       <div className="thumb" aria-hidden="true">
@@ -24,6 +24,18 @@ function MenuItemCard({ item, onAdd }) {
       >
         {item.available ? "Add to cart" : "Sold out"}
       </button>
+      {onToggleFavourite && (
+        <button
+          type="button"
+          className="btn"
+          style={{ marginTop: "8px" }}
+          aria-label={`Favourite ${item.name}`}
+          aria-pressed={isFavourite}
+          onClick={onToggleFavourite}
+        >
+          <span aria-hidden="true">{isFavourite ? "♥" : "♡"}</span>
+        </button>
+      )}
     </article>
   );
 }
