@@ -8,11 +8,14 @@ import PrepTimeEditor from "../features/queue-estimator/PrepTimeEditor.jsx";
 import VendorInsights from "../features/vendorInsights/VendorInsights.jsx";
 import HalalAllergenEditor from "../features/halal-allergens/HalalAllergenEditor.jsx";
 import FavouritesSection from "../features/favourites/FavouritesSection.jsx";
+import { useCart } from "../hooks/useCart.js";
+import RatingsSection from "../features/ratings/RatingsSection.jsx";
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
   const { id } = useParams();
   const { user } = useAuth();
+  const { addToCart } = useCart();
 
   const {
     vendors,
@@ -108,6 +111,11 @@ function VendorPage() {
         onAdd={(item) => addToCart(item, vendor.id, vendor.name)}
         vendorId={vendor.id}
       />
+
+      {/* Ratings and Reviews — Owner: 2410376 */}
+      <RatingsSection key={vendor.id} vendorId={vendor.id} />
+
+      
     </section>
   );
 }
