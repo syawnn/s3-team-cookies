@@ -1,29 +1,43 @@
-import { useState } from "react";
+import { memo, useMemo, useState } from "react";
+
 import MenuItemCard from "./MenuItemCard.jsx";
-import { useCart } from "../hooks/useCart.js";
 import AllergenFilter from "../features/halal-allergens/AllergenFilter.jsx";
+
 import { useFavourites } from "../features/favourites/useFavourites.js";
 import { useAuth } from "../hooks/useAuth.js";
 
-function MenuList({ items = [], vendorId }) {
-  const { addToCart } = useCart();
+const EMPTY_ITEMS = Object.freeze([]);
+
+function MenuList({
+  items = EMPTY_ITEMS,
+  vendorId,
+  onAdd,
+  isOpen = true,
+}) {
   const [excludedAllergens, setExcludedAllergens] = useState([]);
   const { user } = useAuth();
   const favourites = useFavourites(user?.uid, vendorId);
 
-  const filteredItems = items.filter((item) => {
-    const allergens = (item.allergens || []).map((a) =>
-      a.toLowerCase()
-    );
+  const filteredItems = useMemo(
+    () =>
+      items.filter((item) => {
+        const allergens = (item.allergens || []).map(
+          (allergen) => allergen.toLowerCase()
+        );
 
-    return !excludedAllergens.some((allergen) =>
-      allergens.includes(allergen)
-    );
-  });
+        return !excludedAllergens.some((allergen) =>
+          allergens.includes(allergen)
+        );
+      }),
+    [items, excludedAllergens]
+  );
 
   return (
     <div>
-      {user && favourites.error && <p role="alert">{favourites.error}</p>}
+      {user && favourites.error && (
+        <p role="alert">{favourites.error}</p>
+      )}
+
       <AllergenFilter onFilter={setExcludedAllergens} />
 
       {filteredItems.length === 0 ? (
@@ -35,13 +49,17 @@ function MenuList({ items = [], vendorId }) {
           {filteredItems.map((item) => (
             <MenuItemCard
               key={item.id}
-              item={item}
-              onAdd={addToCart}
+              item={
+                isOpen
+                  ? item
+                  : { ...item, available: false }
+              }
+              onAdd={onAdd}
               isFavourite={favourites.isFavourite(item.id)}
               onToggleFavourite={
                 user && favourites.ready
-                ? () => favourites.toggleFavourite(item.id)
-                : undefined
+                  ? () => favourites.toggleFavourite(item.id)
+                  : undefined
               }
             />
           ))}
@@ -51,4 +69,4 @@ function MenuList({ items = [], vendorId }) {
   );
 }
 
-export default MenuList;
+export default memo(MenuList);
