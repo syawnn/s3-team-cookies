@@ -7,6 +7,8 @@ import { db } from "../../firebase.js";
 export function useQueueEstimator(vendorId, prepMinutes = 5) {
   const [openOrdersCount, setOpenOrdersCount] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [fromCache, setFromCache] = useState(false);
+  const [hasPendingWrites, setHasPendingWrites] = useState(false);
 
   useEffect(() => {
     if (!vendorId) return;
@@ -17,10 +19,14 @@ export function useQueueEstimator(vendorId, prepMinutes = 5) {
       where("status", "in", ["placed", "pending", "preparing"]),
     );
 
+    // includeMetadataChanges: lets us detect offline cache & pending writes
     const unsubscribe = onSnapshot(
       q,
+      { includeMetadataChanges: true },
       (snapshot) => {
         setOpenOrdersCount(snapshot.size);
+        setFromCache(snapshot.metadata.fromCache);
+        setHasPendingWrites(snapshot.metadata.hasPendingWrites);
         setLoading(false);
       },
       (err) => {
@@ -34,5 +40,11 @@ export function useQueueEstimator(vendorId, prepMinutes = 5) {
 
   const estimatedMinutes = (openOrdersCount + 1) * Number(prepMinutes || 5);
 
-  return { openOrdersCount, estimatedMinutes, loading };
+  return {
+    openOrdersCount,
+    estimatedMinutes,
+    loading,
+    fromCache,
+    hasPendingWrites,
+  };
 }

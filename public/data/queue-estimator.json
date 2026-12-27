@@ -1,0 +1,9 @@
+{
+  "labels": {
+    "low": "Fast (under 5 min)",
+    "medium": "Moderate (5–15 min)",
+    "high": "Busy (15+ min)"
+  },
+  "peakHours": ["12:00–14:00", "18:00–20:00"],
+  "defaultPrepMinutes": 5
+}

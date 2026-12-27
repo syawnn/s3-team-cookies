@@ -29,20 +29,15 @@ export default defineConfig({
         ],
       },
       workbox: {
+        globPatterns: ["**/*.{js,css,html,svg,png,webmanifest,json}"],
         navigateFallback: "/index.html",
         runtimeCaching: [
-          // 2417740: Offline caching for queue-estimator feature assets/data
+          // Feature: queue-estimator · owner 2417740
           {
             urlPattern: ({ url }) =>
-              url.origin === "https://res.cloudinary.com",
-            handler: "CacheFirst",
-            options: {
-              cacheName: "queue-estimator-assets",
-              expiration: {
-                maxEntries: 50,
-                maxAgeSeconds: 60 * 60 * 24 * 7,
-              },
-            },
+              url.pathname === "/data/queue-estimator.json",
+            handler: "StaleWhileRevalidate",
+            options: { cacheName: "queue-estimator-data" },
           },
         ],
       },
