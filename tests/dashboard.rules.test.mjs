@@ -21,6 +21,7 @@ import {
   where,
   writeBatch,
 } from "firebase/firestore";
+import assert from "node:assert/strict";
 
 let environment;
 
@@ -421,4 +422,121 @@ test("Student cannot change pickup time after preparation starts", async () => {
       pickupTime: "13:00",
     })
   );
+});
+
+function applicationRef(db) {
+  return doc(db, "vendors", "application-student-b");
+}
+
+function applicationData() {
+  return {
+    name: "Test Applicant Cafe",
+    location: "Student Center",
+    openHours: "8:00 am - 9:00 pm",
+    ownerUid: "student-b",
+    approved: false,
+    isOpen: false,
+    prepMinutes: 5,
+    createdAt: serverTimestamp(),
+  };
+}
+
+async function seedPendingApplication() {
+  await environment.withSecurityRulesDisabled(async (context) => {
+    await setDoc(
+      applicationRef(context.firestore()),
+      applicationData()
+    );
+  });
+}
+
+test("Student can submit their own pending cafe", async () => {
+  const db = database("student-b");
+
+  await assertSucceeds(
+    setDoc(applicationRef(db), applicationData())
+  );
+});
+
+test("Student cannot create a pre-approved cafe", async () => {
+  const db = database("student-b");
+
+  await assertFails(
+    setDoc(applicationRef(db), {
+      ...applicationData(),
+      approved: true,
+    })
+  );
+});
+
+test("Student cannot submit a cafe owned by another account", async () => {
+  const db = database("student-b");
+
+  await assertFails(
+    setDoc(applicationRef(db), {
+      ...applicationData(),
+      ownerUid: "student-a",
+    })
+  );
+});
+
+test("Student cannot overwrite an existing application", async () => {
+  await seedPendingApplication();
+
+  const db = database("student-b");
+
+  await assertFails(
+    setDoc(applicationRef(db), applicationData())
+  );
+});
+
+test("Visitors cannot read a pending application", async () => {
+  await seedPendingApplication();
+
+  await assertFails(
+    getDoc(applicationRef(database()))
+  );
+});
+
+test("Student cannot approve their own application", async () => {
+  await seedPendingApplication();
+
+  await assertFails(
+    updateDoc(applicationRef(database("student-b")), {
+      approved: true,
+    })
+  );
+});
+
+test("Student cannot promote themselves to vendor", async () => {
+  const db = database("student-b");
+
+  await assertFails(
+    updateDoc(doc(db, "users", "student-b"), {
+      role: "vendor",
+    })
+  );
+});
+
+test("Admin can approve the cafe and assign vendor access together", async () => {
+  await seedPendingApplication();
+
+  const db = database("admin-a");
+  const batch = writeBatch(db);
+
+  batch.update(applicationRef(db), {
+    approved: true,
+  });
+
+  batch.update(doc(db, "users", "student-b"), {
+    role: "vendor",
+  });
+
+  await assertSucceeds(batch.commit());
+
+  const shop = await getDoc(applicationRef(db));
+  const owner = await getDoc(doc(db, "users", "student-b"));
+
+  assert.equal(shop.data().approved, true);
+  assert.equal(owner.data().role, "vendor");
 });

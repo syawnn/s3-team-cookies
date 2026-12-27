@@ -22,6 +22,14 @@ function Header() {
           Cart <span className="badge">{count}</span>
         </NavLink>
 
+        {role === 'student' && (
+          <NavLink to="/become-vendor">Sell food</NavLink>
+        )}
+
+        {role === 'admin' && (
+          <NavLink to="/admin">Admin</NavLink>
+        )}
+        
         {role === 'vendor' && (
           <NavLink to="/dashboard">Dashboard</NavLink>
         )}
