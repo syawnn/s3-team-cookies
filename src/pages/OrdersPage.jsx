@@ -6,8 +6,11 @@ import { useCart } from "../hooks/useCart.js";
 import { Loading } from "../components/Status.jsx";
 import { STATUSES } from "../services/orders.js";
 import OrderActions from "../components/OrderActions.jsx";
+import { useOnlineStatus } from "../hooks/useOnlineStatus.js";
 
 import "./OrdersPage.css";
+
+const online = useOnlineStatus();
 
 function formatPlacedTime(timestamp) {
   const date = timestamp?.toDate?.();
@@ -47,7 +50,9 @@ function OrdersPage() {
       <h2 className="section-title">My orders</h2>
 
       <p className="muted">
-        Status updates appear here live.
+        {online
+          ? "Status updates appear here live."
+          : "You are offline. Showing saved orders; statuses may be outdated."}
       </p>
 
       {orders.length === 0 ? (

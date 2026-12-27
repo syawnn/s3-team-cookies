@@ -250,3 +250,17 @@ a.card:hover { border-color: var(--green-light); }
     width: 100%;
   }
 }
+
+.offline-banner {
+  margin: 0;
+  padding: 12px 24px;
+  border-bottom: 1px solid #e6cf91;
+  background: #fff7e0;
+  color: #665016;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.offline-banner strong {
+  font-weight: 700;
+}

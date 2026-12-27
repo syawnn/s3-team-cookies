@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { validateCheckout } from '../validation.js'
+import { useOnlineStatus } from "../hooks/useOnlineStatus.js";
 
 const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman', 'Zubair']
 
@@ -10,6 +11,7 @@ function CheckoutForm({ defaultName = '', onPlaceOrder }) {
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const online = useOnlineStatus();
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -18,7 +20,7 @@ function CheckoutForm({ defaultName = '', onPlaceOrder }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (submitting) return;
+    if (submitting || !online) return;
 
     const found = validateCheckout(values);
     setErrors(found);
@@ -63,7 +65,13 @@ function CheckoutForm({ defaultName = '', onPlaceOrder }) {
         </p>
       )}
 
-      <button type="submit" className="btn" disabled={submitting}>
+      {!online && (
+        <p className="muted" role="status">
+          Connect to place your order. Your cart stays saved on this device.
+        </p>
+      )}
+
+      <button type="submit" className="btn" disabled={submitting || !online}>
         {submitting ? "Placing order…" : "Place order"}
       </button>
     </form>

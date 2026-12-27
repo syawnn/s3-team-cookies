@@ -32,6 +32,18 @@ export function AuthProvider({ children }) {
     let session = 0;
     let stopProfile = () => {};
 
+    function handleOnline() {
+      const currentUser = auth.currentUser;
+
+      if (currentUser) {
+        void ensureUserProfile(currentUser).catch((error) => {
+        console.warn("Could not prepare profile after reconnecting:", error);
+        });
+      }
+    }
+
+    window.addEventListener("online", handleOnline);
+
     const stopAuth = onAuthStateChanged(
       auth,
       async (firebaseUser) => {
@@ -105,7 +117,11 @@ export function AuthProvider({ children }) {
           setProfile(null);
           setRole(null);
           setRoleError(
-            "Could not load your account role. Please log in again."
+            validRole
+              ? null
+              : !nextProfile && !navigator.onLine
+                ? "Your account profile is not saved on this device. Connect online once to load it."
+                : "Your account role is missing or invalid."
           );
           setLoading(false);
         }
@@ -116,6 +132,7 @@ export function AuthProvider({ children }) {
       session++;
       stopAuth();
       stopProfile();
+      window.removeEventListener("online", handleOnline);
     };
   }, []);
 

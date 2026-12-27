@@ -2,36 +2,75 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
-// https://vite.dev/config/
+// Group PWA setup — 2410376
 export default defineConfig({
   plugins: [
     react(),
+
     VitePWA({
       registerType: "autoUpdate",
+
+      includeAssets: [
+        "favicon.svg",
+        "icons/apple-touch-icon.png",
+      ],
+
       manifest: {
-        name: "CampusEats",
+        name: "CampusEats · s3-team-cookies",
         short_name: "CampusEats",
-        description: "Order food from IIUM campus vendors",
-        theme_color: "#ff6b6b",
-        background_color: "#ffffff",
+        description: "Order food from IIUM campus cafés.",
+        start_url: "/",
+        scope: "/",
         display: "standalone",
+        theme_color: "#006b60",
+        background_color: "#f7f8fa",
+
         icons: [
           {
-            src: "/pwa-192x192.png",
+            src: "/icons/pwa-192x192.png",
             sizes: "192x192",
             type: "image/png",
           },
           {
-            src: "/pwa-512x512.png",
+            src: "/icons/pwa-512x512.png",
             sizes: "512x512",
             type: "image/png",
           },
+          {
+            src: "/icons/maskable-512x512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "maskable",
+          },
         ],
       },
+
       workbox: {
+        globPatterns: [
+          "**/*.{js,css,html,svg,png,webmanifest}",
+        ],
+
+        cleanupOutdatedCaches: true,
         navigateFallback: "/index.html",
+
+        // Firebase's authentication pages need the network.
+        navigateFallbackDenylist: [/^\/__\//],
+
         runtimeCaching: [
-          // 2417740: Offline caching for queue-estimator feature assets/data
+          // Ratings and Reviews — owner 2410376
+          // Feature route will be added in the member PWA branch.
+
+          // Favourites — owner 2413672
+          // Feature route will be added by its owner.
+
+          // Halal and Allergens — owner 2415644
+          // Feature route will be added by its owner.
+
+          // Vendor Insights — owner 2415896
+          // Feature route will be added by its owner.
+
+          // Queue Estimator — owner 2417740
+          // Preserve the existing asset-caching route.
           {
             urlPattern: ({ url }) =>
               url.origin === "https://res.cloudinary.com",
@@ -41,6 +80,23 @@ export default defineConfig({
               expiration: {
                 maxEntries: 50,
                 maxAgeSeconds: 60 * 60 * 24 * 7,
+              },
+            },
+          },
+
+          // Shared menu images — setup lead 2410376
+          {
+            urlPattern: ({ request }) =>
+              request.destination === "image",
+            handler: "CacheFirst",
+            options: {
+              cacheName: "menu-images",
+              expiration: {
+                maxEntries: 60,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
               },
             },
           },
