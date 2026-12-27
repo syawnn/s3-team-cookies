@@ -6,6 +6,7 @@ import {
   cancelOrder,
   changePickupTime,
 } from "../services/orders.js";
+import { useOnlineStatus } from "../hooks/useOnlineStatus.js";
 
 function OrderActions({ order }) {
   const [draft, setDraft] = useState({
@@ -24,9 +25,10 @@ function OrderActions({ order }) {
       : order.pickupTime;
 
   const busy = action !== null;
+  const online = useOnlineStatus();
 
   async function handleSaveTime() {
-    if (busy) return;
+    if (busy || !online) return;
 
     setError("");
     setMessage("");
@@ -49,7 +51,7 @@ function OrderActions({ order }) {
   }
 
   async function handleCancel() {
-    if (busy) return;
+    if (busy || !online) return;
 
     const confirmed = window.confirm(
       `Cancel your order from ${order.vendorName}?`
@@ -73,7 +75,9 @@ function OrderActions({ order }) {
   return (
     <div className="student-order-actions">
       <p className="order-actions-hint">
-        You can change or cancel this order before preparation starts.
+        {online
+          ? "You can change or cancel this order before preparation starts."
+          : "You are viewing a saved order. Connect to change the pickup time or cancel."}
       </p>
 
       <div className="order-actions-controls">
@@ -87,7 +91,7 @@ function OrderActions({ order }) {
           min="07:00"
           max="22:00"
           value={time}
-          disabled={busy}
+          disabled={busy || !online}
           onChange={(event) =>
             setDraft({
               source: order.pickupTime,
@@ -99,7 +103,7 @@ function OrderActions({ order }) {
         <button
           type="button"
           className="order-action-save"
-          disabled={busy || time === order.pickupTime}
+          disabled={busy || !online || time === order.pickupTime}
           onClick={handleSaveTime}
         >
           {action === "saving" ? "Saving…" : "Save time"}
@@ -108,7 +112,7 @@ function OrderActions({ order }) {
         <button
           type="button"
           className="order-action-cancel"
-          disabled={busy}
+          disabled={busy || !online}
           onClick={handleCancel}
         >
           {action === "cancelling" ? "Cancelling…" : "Cancel order"}

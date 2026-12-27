@@ -3,6 +3,7 @@
 
 import {
   doc,
+  getDocFromCache,
   onSnapshot,
   runTransaction,
   serverTimestamp,
@@ -12,6 +13,44 @@ import {
 import { db } from "../firebase.js";
 
 export async function ensureUserProfile(user, name) {
+  // Registration must finish saving the entered name online.
+  if (typeof name === "string") {
+    if (!navigator.onLine) {
+      throw new Error(
+        "You need a connection to finish creating your account."
+      );
+    }
+
+    return syncUserProfile(user, name);
+  }
+
+  let cachedProfile = null;
+
+  try {
+    cachedProfile = await getDocFromCache(
+      doc(db, "users", user.uid)
+    );
+  } catch {
+    // A first visit may have no cached profile.
+  }
+
+  // The profile listener will read the saved document offline.
+  if (!navigator.onLine) return;
+
+  if (cachedProfile?.exists()) {
+    // Refresh missing details without blocking the cached account.
+    void syncUserProfile(user).catch((error) => {
+      console.warn("Profile details could not be refreshed:", error);
+    });
+
+    return;
+  }
+
+  // A new account needs its initial profile created online.
+  return syncUserProfile(user);
+}
+
+async function syncUserProfile(user, name) {
   const profileRef = doc(db, "users", user.uid);
 
   const explicitName = typeof name === "string";
@@ -20,9 +59,6 @@ export async function ensureUserProfile(user, name) {
   ).trim();
 
   const email = user.email || "";
-
-  // Use the account's actual creation date when available.
-  // Older profiles should not appear to have been created today.
   const creationTime = Date.parse(
     user.metadata?.creationTime || ""
   );
@@ -64,7 +100,7 @@ export async function ensureUserProfile(user, name) {
       updates.createdAt = createdAt;
     }
 
-    // Never change an existing role here.
+    // Preserve every existing account role.
     if (Object.keys(updates).length > 0) {
       transaction.update(profileRef, updates);
     }
@@ -74,6 +110,7 @@ export async function ensureUserProfile(user, name) {
 export function subscribeToProfile(uid, onData, onError) {
   return onSnapshot(
     doc(db, "users", uid),
+    { includeMetadataChanges: true },
     (snapshot) => {
       onData(snapshot.exists() ? snapshot.data() : null);
     },

@@ -10,16 +10,25 @@
       "**/node_modules/**"
     ],
     "headers": [
+  {
+    "source": "/api/vendors.json",
+    "headers": [
       {
-        "source": "/api/vendors.json",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-cache"
-          }
-        ]
+        "key": "Cache-Control",
+        "value": "no-cache"
       }
-    ],
+    ]
+  },
+  {
+    "source": "/sw.js",
+    "headers": [
+      {
+        "key": "Cache-Control",
+        "value": "no-cache"
+      }
+    ]
+  }
+],
     "rewrites": [
       {
         "source": "**",

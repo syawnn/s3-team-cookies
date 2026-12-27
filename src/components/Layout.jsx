@@ -1,15 +1,16 @@
-import { Suspense } from 'react'
-import { Outlet } from 'react-router'
+import { Suspense } from "react";
+import { Outlet } from "react-router";
 
-import Header from './Header.jsx'
-import Footer from './Footer.jsx'
-import { Loading } from './Status.jsx'
+import Header from "./Header.jsx";
+import Footer from "./Footer.jsx";
+import OfflineBanner from "./OfflineBanner.jsx";
+import { Loading } from "./Status.jsx";
 
-// Layout stays visible while a lazy page downloads.
 function Layout() {
   return (
     <>
       <Header />
+      <OfflineBanner />
 
       <main className="container">
         <Suspense fallback={<Loading />}>
@@ -19,7 +20,7 @@ function Layout() {
 
       <Footer />
     </>
-  )
+  );
 }
 
-export default Layout
+export default Layout;

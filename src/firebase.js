@@ -1,9 +1,14 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, connectAuthEmulator } from "firebase/auth";
-import { getFirestore, connectFirestoreEmulator } from "firebase/firestore";
 
-// The config comes from .env.local (see .env.example). These values identify your
-// project; they are not secrets. Security comes from Firebase Auth and security rules.
+import {
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+  memoryLocalCache,
+  connectFirestoreEmulator,
+} from "firebase/firestore";
+
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -13,11 +18,26 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
+const useEmulators =
+  import.meta.env.VITE_USE_EMULATORS === "true";
+
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
-export const db = getFirestore(app);
 
-if (import.meta.env.VITE_USE_EMULATORS === "true") {
-  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+// Keep emulator data in memory.
+// Use persistent, multi-tab caching for the real project.
+export const db = initializeFirestore(app, {
+  localCache: useEmulators
+    ? memoryLocalCache()
+    : persistentLocalCache({
+        tabManager: persistentMultipleTabManager(),
+      }),
+});
+
+if (useEmulators) {
+  connectAuthEmulator(auth, "http://127.0.0.1:9099", {
+    disableWarnings: true,
+  });
+
   connectFirestoreEmulator(db, "127.0.0.1", 8080);
 }
