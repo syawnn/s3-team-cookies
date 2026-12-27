@@ -7,9 +7,9 @@ function CartPage() {
   const { cart, total, changeQty, removeFromCart, placeOrder } = useCart()
   const navigate = useNavigate()
 
-  function handlePlaceOrder(details) {
-    placeOrder(details)
-    navigate('/orders') // move to another page from code, not from a click on a link
+  async function handlePlaceOrder(details) {
+    await placeOrder(details);
+    navigate("/orders");
   }
 
   if (cart.length === 0) {

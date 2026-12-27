@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman', 'Zubair']
 
+
 // Validation lives in a plain function so it is easy to test and to read.
 function validate(values) {
   const errors = {}
@@ -19,18 +20,31 @@ function validate(values) {
 function CheckoutForm({ onPlaceOrder }) {
   const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' })
   const [errors, setErrors] = useState({})
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   function handleChange(event) {
     const { name, value } = event.target
     setValues((prev) => ({ ...prev, [name]: value }))
   }
 
-  function handleSubmit(event) {
-    event.preventDefault() // stop the browser reloading the page
-    const found = validate(values)
-    setErrors(found)
-    if (Object.keys(found).length === 0) {
-      onPlaceOrder(values)
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (submitting) return;
+
+    const found = validate(values);
+    setErrors(found);
+    setSubmitError("");
+
+    if (Object.keys(found).length > 0) return;
+
+    setSubmitting(true);
+
+    try {
+      await onPlaceOrder(values);
+    } catch (err) {
+      setSubmitError(err.message);
+      setSubmitting(false);
     }
   }
 
@@ -55,7 +69,15 @@ function CheckoutForm({ onPlaceOrder }) {
       <input id="pickupTime" name="pickupTime" type="time" value={values.pickupTime} onChange={handleChange} />
       {errors.pickupTime && <p className="field-error">{errors.pickupTime}</p>}
 
-      <button type="submit" className="btn">Place order</button>
+      {submitError && (
+        <p className="field-error" role="alert">
+          {submitError}
+        </p>
+      )}
+
+      <button type="submit" className="btn" disabled={submitting}>
+        {submitting ? "Placing order…" : "Place order"}
+      </button>
     </form>
   )
 }
