@@ -1,0 +1,123 @@
+.pending-applications {
+  margin-bottom: 36px;
+  color: #193e36;
+}
+
+.pending-applications-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.pending-applications-heading h2 {
+  margin: 0 0 8px;
+}
+
+.pending-applications-heading p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.pending-applications-count {
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: #fff3d9;
+  color: #79500c;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pending-applications-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pending-applications .pending-shop-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;
+  padding: 26px;
+  border: 1px solid #dce8e2;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgb(23 63 53 / 3%);
+}
+
+.pending-shop-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pending-shop-details h3 {
+  margin: 0 0 10px;
+}
+
+.pending-shop-details p {
+  margin: 7px 0;
+  line-height: 1.6;
+}
+
+.pending-shop-details .pending-owner {
+  color: #64766d;
+  font-size: 0.8rem;
+}
+
+.pending-owner code {
+  overflow-wrap: anywhere;
+}
+
+.pending-shop-card .btn {
+  min-height: 42px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 11px;
+  background: #006b60;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pending-shop-card .btn:hover {
+  background: #005248;
+}
+
+.pending-shop-card .btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.pending-shop-card .btn:focus-visible {
+  outline: 3px solid #79baa5;
+  outline-offset: 3px;
+}
+
+.pending-applications .pending-empty {
+  padding: 24px;
+  border: 1px dashed #c9dbd1;
+  border-radius: 16px;
+  background: #f7faf8;
+  box-shadow: none;
+}
+
+.pending-empty p {
+  margin: 0;
+}
+
+.pending-applications [role="alert"] {
+  color: #a13227;
+}
+
+.pending-applications [role="status"] {
+  color: #176344;
+}

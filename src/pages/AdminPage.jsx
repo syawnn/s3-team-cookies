@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { doc, runTransaction } from 'firebase/firestore'
 import { db } from '../firebase.js'
+import PendingShopApplications from '../components/PendingShopApplications.jsx'
 
 function AdminPage() {
   const [uid, setUid] = useState('')
@@ -54,7 +55,9 @@ function AdminPage() {
 
   return (
     <section>
-      <h2 className="section-title">Admin: manage user roles</h2>
+      <PendingShopApplications />
+
+      <h2 className="section-title">Account roles</h2>
 
       <p>
         Copy the member’s UID from Firebase Authentication.

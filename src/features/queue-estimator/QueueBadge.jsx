@@ -18,7 +18,17 @@ export default function QueueBadge({ vendorId, prepMinutes }) {
       .catch(() => {});
   }, []);
 
-  if (loading) return <p className="muted">Checking queue...</p>;
+  if (loading) {
+    return <p className="muted">Checking queue…</p>;
+  }
+
+  if (error) {
+    return (
+      <p className="muted" role="status">
+        Queue estimate is currently unavailable.
+      </p>
+    );
+  }
 
   return (
     <div

@@ -1,7 +1,13 @@
 // Feature: Queue Estimator
 // Owner: 2417740
+
 import { useEffect, useState } from "react";
-import { collection, onSnapshot, query, where } from "firebase/firestore";
+import {
+  collection,
+  onSnapshot,
+  query,
+  where,
+} from "firebase/firestore";
 import { db } from "../../firebase.js";
 
 export function useQueueEstimator(vendorId, prepMinutes = 5) {
@@ -11,17 +17,19 @@ export function useQueueEstimator(vendorId, prepMinutes = 5) {
   const [hasPendingWrites, setHasPendingWrites] = useState(false);
 
   useEffect(() => {
-    if (!vendorId) return;
+    if (!vendorId) {
+      setLoading(false);
+      return;
+    }
 
-    const q = query(
-      collection(db, "orders"),
-      where("vendorId", "==", vendorId),
-      where("status", "in", ["placed", "pending", "preparing"]),
+    const queueQuery = query(
+      collection(db, "vendors", vendorId, "queueEntries"),
+      where("status", "in", ["Received", "Preparing"])
     );
 
     // includeMetadataChanges: lets us detect offline cache & pending writes
     const unsubscribe = onSnapshot(
-      q,
+      queueQuery,
       { includeMetadataChanges: true },
       (snapshot) => {
         setOpenOrdersCount(snapshot.size);
@@ -29,16 +37,17 @@ export function useQueueEstimator(vendorId, prepMinutes = 5) {
         setHasPendingWrites(snapshot.metadata.hasPendingWrites);
         setLoading(false);
       },
-      (err) => {
-        console.error("Queue estimator error:", err);
+      () => {
         setLoading(false);
-      },
+      }
     );
 
     return () => unsubscribe();
   }, [vendorId]);
 
-  const estimatedMinutes = (openOrdersCount + 1) * Number(prepMinutes || 5);
+  const minutes = Number(prepMinutes);
+  const minutesPerOrder = Number.isFinite(minutes) && minutes > 0 ? minutes : 5;
+  const estimatedMinutes = (openOrdersCount + 1) * minutesPerOrder;
 
   return {
     openOrdersCount,

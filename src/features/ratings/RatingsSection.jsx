@@ -10,6 +10,7 @@ import {
   subscribeToReviews,
 } from "./reviewsService.js";
 import "./RatingsSection.css";
+import { getRatingSummary } from "./ratingSummary.js";
 
 function ReviewForm({ vendorId, user, existingReview }) {
   const [rating, setRating] = useState(existingReview?.rating ?? 5);
@@ -140,13 +141,7 @@ export default function RatingsSection({ vendorId }) {
 
   const ownReview = reviews.find((review) => review.id === user?.uid);
 
-  const average = reviews.length
-    ? (
-        reviews.reduce((total, review) => total + review.rating, 0) /
-        reviews.length
-      ).toFixed(1)
-    : null;
-
+  const {average, count: reviewCount} = getRatingSummary(reviews);
   const sortedReviews = [...reviews].sort(
     (a, b) =>
       (b.updatedAt?.toMillis?.() ?? 0) -
@@ -159,7 +154,7 @@ export default function RatingsSection({ vendorId }) {
 
       <p>
         {average
-          ? `★ ${average}/5 · ${reviews.length} review${reviews.length === 1 ? "" : "s"}`
+          ? `★ ${average}/5 · ${reviewCount} review${reviewCount === 1 ? "" : "s"}`
           : "No reviews yet."}
       </p>
 

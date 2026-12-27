@@ -47,3 +47,20 @@ https://s3-team-cookies.web.app
 
 | Queue Estimator data | queue-estimator-data | StaleWhileRevalidate | 2417740 |
 | Queue Estimator screen | Firestore cache | Saved copy, writes queued | 2417740 |
+
+## Shared PWA setup
+
+- The service worker caches the app shell for offline loading.
+- Firestore keeps previously loaded data on this device.
+- An offline banner explains when a connection is unavailable.
+- Login, registration, checkout and student order changes require a connection.
+- Each member documents their feature’s caching and offline behaviour separately.
+
+### Checks completed
+
+- 25 automated tests passed.
+- Production build passed.
+- Manifest icons loaded successfully.
+- Service worker activated and running.
+- Saved orders remained visible offline.
+- Checkout and student order controls were disabled offline.

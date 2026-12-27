@@ -11,8 +11,12 @@ import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import RoleRoute from './components/RoleRoute.jsx'
-import AdminPage from './pages/AdminPage.jsx'
-import SeedOwnShopPage from './pages/SeedOwnShopPage.jsx'
+import BecomeVendorPage from './pages/BecomeVendorPage.jsx'
+import { lazy } from 'react'
+
+const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
+const SeedOwnShopPage = lazy(() => import('./pages/SeedOwnShopPage.jsx'))
+const DashboardPage = lazy(() => import('./pages/DashboardPage.jsx'))
 
 function App() {
   return (
@@ -29,6 +33,10 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="become-vendor" element={<BecomeVendorPage />} />
+              </Route>
+              <Route element={<RoleRoute role="vendor" />}>
+                <Route path="dashboard" element={<DashboardPage />} />
               </Route>
               <Route element={<RoleRoute role="admin" />}>
                 <Route path="admin" element={<AdminPage />} />

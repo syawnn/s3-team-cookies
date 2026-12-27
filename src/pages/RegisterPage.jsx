@@ -1,37 +1,70 @@
-import { useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router'
-import { useAuth } from '../hooks/useAuth.js'
-import { authErrorMessage } from '../authErrors.js'
+import { useState } from "react";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+} from "react-router";
+
+import { useAuth } from "../hooks/useAuth.js";
+import { useOnlineStatus } from "../hooks/useOnlineStatus.js";
+import { authErrorMessage } from "../authErrors.js";
 
 function RegisterPage() {
-  const { register } = useAuth()
-  const navigate = useNavigate()
-  const location = useLocation()
+  const { register } = useAuth();
+  const online = useOnlineStatus();
 
-  const [values, setValues] = useState({ name: '', email: '', password: '' })
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const [values, setValues] = useState({
+    name: "",
+    email: "",
+    password: "",
+  });
+
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   function handleChange(event) {
-    const { name, value } = event.target
-    setValues((prev) => ({ ...prev, [name]: value }))
+    const { name, value } = event.target;
+
+    setValues((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
   }
 
   async function handleSubmit(event) {
-    event.preventDefault()
-    if (values.name.trim().length < 3) {
-      setError('Enter your name (at least 3 characters).')
-      return
+    event.preventDefault();
+    if (busy) return;
+
+    if (!online) {
+      setError("You need a connection to create an account.");
+      return;
     }
-    setError('')
-    setBusy(true)
+
+    if (values.name.trim().length < 3) {
+      setError("Enter your name (at least 3 characters).");
+      return;
+    }
+
+    setError("");
+    setBusy(true);
+
     try {
-      await register(values.name.trim(), values.email, values.password)
-      navigate(location.state?.from ?? '/', { replace: true })
+      await register(
+        values.name.trim(),
+        values.email,
+        values.password
+      );
+
+      navigate(location.state?.from ?? "/", {
+        replace: true,
+      });
     } catch (err) {
-      setError(authErrorMessage(err))
+      setError(authErrorMessage(err));
     } finally {
-      setBusy(false)
+      setBusy(false);
     }
   }
 
@@ -39,18 +72,73 @@ function RegisterPage() {
     <section className="auth-page">
       <form className="card form" onSubmit={handleSubmit}>
         <h2>Create an account</h2>
+
         <label htmlFor="name">Name</label>
-        <input id="name" name="name" value={values.name} onChange={handleChange} required />
+        <input
+          id="name"
+          name="name"
+          autoComplete="name"
+          value={values.name}
+          disabled={busy}
+          onChange={handleChange}
+          required
+        />
+
         <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" autoComplete="email" value={values.email} onChange={handleChange} required />
-        <label htmlFor="password">Password (at least 6 characters)</label>
-        <input id="password" name="password" type="password" autoComplete="new-password" value={values.password} onChange={handleChange} required />
-        {error && <p className="field-error" role="alert">{error}</p>}
-        <button type="submit" className="btn" disabled={busy}>{busy ? 'Creating…' : 'Register'}</button>
-        <p className="muted">Already registered? <Link to="/login" state={location.state}>Log in</Link></p>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          value={values.email}
+          disabled={busy}
+          onChange={handleChange}
+          required
+        />
+
+        <label htmlFor="password">
+          Password (at least 6 characters)
+        </label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autoComplete="new-password"
+          value={values.password}
+          disabled={busy}
+          onChange={handleChange}
+          required
+        />
+
+        {!online && (
+          <p className="muted" role="status">
+            You need a connection to create an account.
+          </p>
+        )}
+
+        {online && error && (
+          <p className="field-error" role="alert">
+            {error}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          className="btn"
+          disabled={busy || !online}
+        >
+          {busy ? "Creating…" : "Register"}
+        </button>
+
+        <p className="muted">
+          Already registered?{" "}
+          <Link to="/login" state={location.state}>
+            Log in
+          </Link>
+        </p>
       </form>
     </section>
-  )
+  );
 }
 
-export default RegisterPage
+export default RegisterPage;

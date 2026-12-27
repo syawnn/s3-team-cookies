@@ -2,14 +2,16 @@ import { useNavigate } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
 import CartItem from '../components/CartItem.jsx'
 import CheckoutForm from '../components/CheckoutForm.jsx'
+import { useAuth } from '../hooks/useAuth.js'
 
 function CartPage() {
   const { cart, total, changeQty, removeFromCart, placeOrder } = useCart()
   const navigate = useNavigate()
+  const { user } = useAuth()
 
-  function handlePlaceOrder(details) {
-    placeOrder(details)
-    navigate('/orders') // move to another page from code, not from a click on a link
+  async function handlePlaceOrder(details) {
+    await placeOrder(details);
+    navigate("/orders");
   }
 
   if (cart.length === 0) {
@@ -33,7 +35,11 @@ function CartPage() {
           </ul>
           <p className="cart-total">Total: RM {total.toFixed(2)}</p>
         </div>
-        <CheckoutForm onPlaceOrder={handlePlaceOrder} />
+        <CheckoutForm
+          key={user?.uid}
+          defaultName={user?.displayName ?? ''}
+          onPlaceOrder={handlePlaceOrder}
+        />
       </div>
     </section>
   )
