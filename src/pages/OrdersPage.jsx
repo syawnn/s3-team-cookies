@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { useCart } from "../hooks/useCart.js";
 import { Loading } from "../components/Status.jsx";
 import { STATUSES } from "../services/orders.js";
+import OrderActions from "../components/OrderActions.jsx";
 
 import "./OrdersPage.css";
 
@@ -105,6 +106,10 @@ function OrdersPage() {
                     );
                   })}
                 </ol>
+
+                {order.status === "Received" && (
+                  <OrderActions key={order.id} order={order} />
+                )}
 
                 {currentIndex === -1 && (
                   <p className="muted">

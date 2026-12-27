@@ -105,3 +105,95 @@
     font-size: 0.75rem;
   }
 }
+
+.student-order-actions {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e5ece7;
+}
+
+.order-actions-hint {
+  margin: 0 0 14px;
+  color: #65796e;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.order-actions-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.order-actions-controls label {
+  margin: 0;
+  color: #345346;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.order-actions-controls input {
+  box-sizing: border-box;
+  width: auto;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid #c9dbd1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #24483b;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.order-actions-controls button {
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.order-actions-controls .order-action-save {
+  background: #006b60;
+  color: #ffffff;
+}
+
+.order-actions-controls .order-action-save:hover {
+  background: #005248;
+}
+
+.order-actions-controls .order-action-cancel {
+  border-color: #e8c7bf;
+  background: #fff5f2;
+  color: #963d30;
+}
+
+.order-actions-controls .order-action-cancel:hover {
+  background: #fce7e1;
+}
+
+.order-actions-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.order-actions-controls :is(input, button):focus-visible {
+  outline: 3px solid #79baa5;
+  outline-offset: 3px;
+}
+
+.student-order-actions [role="alert"] {
+  margin-bottom: 0;
+  color: #a13227;
+  font-size: 0.85rem;
+}
+
+.student-order-actions [role="status"] {
+  margin-bottom: 0;
+  color: #176344;
+  font-size: 0.85rem;
+}
