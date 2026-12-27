@@ -1,20 +1,8 @@
 import { useState } from 'react'
+import { validateCheckout } from '../validation.js'
 
 const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman', 'Zubair']
 
-
-// Validation lives in a plain function so it is easy to test and to read.
-function validate(values) {
-  const errors = {}
-  if (values.name.trim().length < 3) errors.name = 'Enter your name (at least 3 characters).'
-  if (!values.mahallah) errors.mahallah = 'Choose your mahallah.'
-  if (!values.pickupTime) {
-    errors.pickupTime = 'Choose a pickup time.'
-  } else if (values.pickupTime < '07:00' || values.pickupTime > '22:00') {
-    errors.pickupTime = 'Pickup must be between 7:00 am and 10:00 pm.'
-  }
-  return errors
-}
 
 // A CONTROLLED form: every input's value comes from state, and every change updates state.
 function CheckoutForm({ defaultName = '', onPlaceOrder }) {
@@ -32,7 +20,7 @@ function CheckoutForm({ defaultName = '', onPlaceOrder }) {
     event.preventDefault();
     if (submitting) return;
 
-    const found = validate(values);
+    const found = validateCheckout(values);
     setErrors(found);
     setSubmitError("");
 
