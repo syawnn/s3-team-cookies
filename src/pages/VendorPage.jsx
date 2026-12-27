@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { Link, useParams } from "react-router";
 
 import { useVendors } from "../hooks/useVendors.js";
@@ -15,6 +16,18 @@ function VendorPage() {
   const { addToCart } = useCart();
   const { vendors, loading, error, reload } = useVendors();
 
+  const vendor = vendors.find((shop) => shop.id === id);
+  const vendorId = vendor?.id;
+  const vendorName = vendor?.name;
+
+  // Keep every Hook above the conditional returns.
+  const handleAdd = useCallback(
+    (item) => {
+      addToCart(item, vendorId, vendorName);
+    },
+    [addToCart, vendorId, vendorName]
+  );
+
   if (loading) {
     return <Loading />;
   }
@@ -22,8 +35,6 @@ function VendorPage() {
   if (error) {
     return <ErrorMessage message={error} onRetry={reload} />;
   }
-
-  const vendor = vendors.find((shop) => shop.id === id);
 
   if (!vendor) {
     return (
@@ -57,15 +68,13 @@ function VendorPage() {
 
       <FavouritesSection
         vendorId={vendor.id}
-        items={vendor.menu || []}
+        items={vendor.menu}
       />
 
       <MenuList
-        items={vendor.menu || []}
+        items={vendor.menu}
         isOpen={vendor.isOpen !== false}
-        onAdd={(item) =>
-          addToCart(item, vendor.id, vendor.name)
-        }
+        onAdd={handleAdd}
         vendorId={vendor.id}
       />
 
