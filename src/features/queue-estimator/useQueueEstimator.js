@@ -11,67 +11,49 @@ import {
 import { db } from "../../firebase.js";
 
 export function useQueueEstimator(vendorId, prepMinutes = 5) {
-  const [state, setState] = useState({
-    vendorId: null,
-    count: 0,
-    error: null,
-  });
+  const [openOrdersCount, setOpenOrdersCount] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [fromCache, setFromCache] = useState(false);
+  const [hasPendingWrites, setHasPendingWrites] = useState(false);
 
   useEffect(() => {
-    if (!vendorId) return;
-
-    let active = true;
+    if (!vendorId) {
+      setLoading(false);
+      return;
+    }
 
     const queueQuery = query(
       collection(db, "vendors", vendorId, "queueEntries"),
       where("status", "in", ["Received", "Preparing"])
     );
 
+    // includeMetadataChanges: lets us detect offline cache & pending writes
     const unsubscribe = onSnapshot(
       queueQuery,
+      { includeMetadataChanges: true },
       (snapshot) => {
-        if (!active) return;
-
-        setState({
-          vendorId,
-          count: snapshot.size,
-          error: null,
-        });
+        setOpenOrdersCount(snapshot.size);
+        setFromCache(snapshot.metadata.fromCache);
+        setHasPendingWrites(snapshot.metadata.hasPendingWrites);
+        setLoading(false);
       },
-      (err) => {
-        if (!active) return;
-
-        setState({
-          vendorId,
-          count: 0,
-          error: err.message,
-        });
+      () => {
+        setLoading(false);
       }
     );
 
-    return () => {
-      active = false;
-      unsubscribe();
-    };
+    return () => unsubscribe();
   }, [vendorId]);
 
-  const current = state.vendorId === vendorId;
-  const loading = Boolean(vendorId) && !current;
-  const openOrdersCount = current ? state.count : 0;
-  const error = current ? state.error : null;
-
   const minutes = Number(prepMinutes);
-  const minutesPerOrder =
-    Number.isFinite(minutes) && minutes > 0 ? minutes : 5;
-
-  const estimatedMinutes =
-    (openOrdersCount + 1) * minutesPerOrder;
+  const minutesPerOrder = Number.isFinite(minutes) && minutes > 0 ? minutes : 5;
+  const estimatedMinutes = (openOrdersCount + 1) * minutesPerOrder;
 
   return {
     openOrdersCount,
     estimatedMinutes,
-    minutesPerOrder,
     loading,
-    error,
+    fromCache,
+    hasPendingWrites,
   };
 }

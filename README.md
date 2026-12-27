@@ -43,6 +43,11 @@ Firebase project: s3-team-cookies
 
 https://s3-team-cookies.web.app
 
+## Offline behaviour (v1.1)
+
+| Queue Estimator data | queue-estimator-data | StaleWhileRevalidate | 2417740 |
+| Queue Estimator screen | Firestore cache | Saved copy, writes queued | 2417740 |
+
 ## Shared PWA setup
 
 - The service worker caches the app shell for offline loading.

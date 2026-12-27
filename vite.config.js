@@ -46,9 +46,7 @@ export default defineConfig({
       },
 
       workbox: {
-        globPatterns: [
-          "**/*.{js,css,html,svg,png,webmanifest}",
-        ],
+        globPatterns: ["**/*.{js,css,html,svg,png,webmanifest,json}"],
 
         cleanupOutdatedCaches: true,
         navigateFallback: "/index.html",
@@ -57,6 +55,7 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/__\//],
 
         runtimeCaching: [
+          // Feature: queue-estimator · owner 2417740
           // Ratings and Reviews — owner 2410376
           // Feature route will be added in the member PWA branch.
 
@@ -73,15 +72,9 @@ export default defineConfig({
           // Preserve the existing asset-caching route.
           {
             urlPattern: ({ url }) =>
-              url.origin === "https://res.cloudinary.com",
-            handler: "CacheFirst",
-            options: {
-              cacheName: "queue-estimator-assets",
-              expiration: {
-                maxEntries: 50,
-                maxAgeSeconds: 60 * 60 * 24 * 7,
-              },
-            },
+              url.pathname === "/data/queue-estimator.json",
+            handler: "StaleWhileRevalidate",
+            options: { cacheName: "queue-estimator-data" },
           },
 
           // Shared menu images — setup lead 2410376
