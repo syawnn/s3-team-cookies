@@ -11,6 +11,8 @@ import {
 } from "./reviewsService.js";
 import "./RatingsSection.css";
 import { getRatingSummary } from "./ratingSummary.js";
+import { useOnlineStatus } from "../../hooks/useOnlineStatus.js";
+import RatingsGuide from "./RatingsGuide.jsx";
 
 function ReviewForm({ vendorId, user, existingReview }) {
   const [rating, setRating] = useState(existingReview?.rating ?? 5);
@@ -18,41 +20,77 @@ function ReviewForm({ vendorId, user, existingReview }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const online = useOnlineStatus();
 
-  async function handleSubmit(event) {
-    event.preventDefault();
-    setBusy(true);
-    setMessage("");
-    setError("");
+  function handleSubmit(event) {
+  event.preventDefault();
+  if (busy) return;
 
-    try {
-      await saveReview(vendorId, user.uid, rating, comment);
-      setMessage("Your review was saved.");
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setBusy(false);
-    }
+  setBusy(true);
+  setMessage("");
+  setError("");
+
+  try {
+    const write = saveReview(vendorId, user.uid, rating, comment);
+
+    setMessage(
+      online
+        ? "Review submitted. Waiting for confirmation…"
+        : "Review queued on this device. Waiting to sync…"
+    );
+
+    write
+      .then(() => {
+        setMessage("Your review was saved.");
+      })
+      .catch((err) => {
+        setMessage("");
+        setError(`Could not save your review: ${err.message}`);
+      })
+      .finally(() => {
+        setBusy(false);
+      });
+  } catch (err) {
+    setError(err.message);
+    setBusy(false);
   }
+}
 
-  async function handleDelete() {
-    if (!window.confirm("Delete your review?")) return;
+  function handleDelete() {
+  if (busy) return;
+  if (!window.confirm("Delete your review?")) return;
 
-    setBusy(true);
-    setMessage("");
-    setError("");
+  setBusy(true);
+  setMessage("");
+  setError("");
 
-    try {
-      await deleteReview(vendorId, user.uid);
-      setRating(5);
-      setComment("");
-      setMessage("Your review was deleted.");
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setBusy(false);
-    }
+  try {
+    const write = deleteReview(vendorId, user.uid);
+
+    setMessage(
+      online
+        ? "Deletion submitted. Waiting for confirmation…"
+        : "Deletion queued on this device. Waiting to sync…"
+    );
+
+    write
+      .then(() => {
+        setRating(5);
+        setComment("");
+        setMessage("Your review was deleted.");
+      })
+      .catch((err) => {
+        setMessage("");
+        setError(`Could not delete your review: ${err.message}`);
+      })
+      .finally(() => {
+        setBusy(false);
+      });
+  } catch (err) {
+    setError(err.message);
+    setBusy(false);
   }
+}
 
   return (
     <form onSubmit={handleSubmit} className="card ratings-form">
@@ -91,7 +129,11 @@ function ReviewForm({ vendorId, user, existingReview }) {
         <p className="muted">{comment.length}/500 characters</p>
 
         <button type="submit">
-          {busy ? "Please wait…" : "Save review"}
+          {busy
+            ? online
+              ? "Waiting for confirmation…"
+              : "Waiting to sync…"
+            : "Save review"}
         </button>
 
         {existingReview && (
@@ -113,11 +155,19 @@ export default function RatingsSection({ vendorId }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const online = useOnlineStatus();
+
+  const [reviewMetadata, setReviewMetadata] = useState({
+    fromCache: true,
+    hasPendingWrites: false,
+  });
+
   useEffect(() => {
     return subscribeToReviews(
       vendorId,
-      (items) => {
+      (items, metadata) => {
         setReviews(items);
+        setReviewMetadata(metadata);
         setError("");
         setLoading(false);
       },
@@ -152,11 +202,27 @@ export default function RatingsSection({ vendorId }) {
     <section className="ratings-section">
       <h3 className="section-title">Ratings and Reviews</h3>
 
+      {(!online || reviewMetadata.fromCache) && (
+        <p className="muted" role="status">
+          {!online
+            ? "You are offline. Showing reviews saved on this device; they may be outdated."
+            : "Showing saved reviews while checking for updates."}
+        </p>
+      )}
+
+      {reviewMetadata.hasPendingWrites && (
+        <p role="status">
+          Your review changes are waiting to sync.
+        </p>
+      )}
+
       <p>
         {average
           ? `★ ${average}/5 · ${reviewCount} review${reviewCount === 1 ? "" : "s"}`
           : "No reviews yet."}
       </p>
+
+      <RatingsGuide />
 
       {authLoading ? (
         <p>Checking your account…</p>
@@ -194,9 +260,11 @@ export default function RatingsSection({ vendorId }) {
           <p style={{ whiteSpace: "pre-wrap" }}>{review.comment}</p>
 
           <p className="muted">
-            {review.updatedAt?.toDate
+            {review.hasPendingWrites
+              ? "Waiting to sync…"
+              : review.updatedAt?.toDate
               ? review.updatedAt.toDate().toLocaleString("en-MY")
-              : "Waiting to sync…"}
+              : "Date unavailable"}
           </p>
         </article>
       ))}

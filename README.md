@@ -59,3 +59,14 @@ https://s3-team-cookies.web.app
 - Service worker activated and running.
 - Saved orders remained visible offline.
 - Checkout and student order controls were disabled offline.
+
+
+## Ratings and Reviews PWA — 2410376
+
+| Data | Storage / strategy | Offline behaviour |
+| --- | --- | --- |
+| Ratings guide JSON | Service worker: StaleWhileRevalidate; cache ratings-guide-2410376; maximum 1 entry, 30 days | Previously loaded guide remains available offline. |
+| Reviews | Firestore persistent local cache | Previously loaded reviews remain readable with a saved-data notice. |
+| Review saves and deletions | Firestore queued writes | Changes appear locally and show a waiting-to-sync message until confirmed after reconnection. |
+
+Manual checks passed: offline review save, offline deletion, reconnection sync, and cached guide after offline refresh.

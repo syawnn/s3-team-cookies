@@ -16,13 +16,18 @@ export function subscribeToReviews(vendorId, onReviews, onError) {
 
   return onSnapshot(
     reviewsRef,
+    { includeMetadataChanges: true },
     (snapshot) => {
       const reviews = snapshot.docs.map((document) => ({
         ...document.data(),
         id: document.id,
+        hasPendingWrites: document.metadata.hasPendingWrites,
       }));
 
-      onReviews(reviews);
+      onReviews(reviews, {
+        fromCache: snapshot.metadata.fromCache,
+        hasPendingWrites: snapshot.metadata.hasPendingWrites,
+      });
     },
     onError
   );

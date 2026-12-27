@@ -171,3 +171,29 @@
   color: #667b74;
   font-size: 0.8rem;
 }
+
+/* Compact ratings guide */
+.ratings-section .ratings-guide {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  padding: 18px 22px;
+  margin: 20px 0 24px;
+  border-radius: 16px;
+}
+
+.ratings-section .ratings-guide h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.ratings-section .ratings-guide p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.ratings-section .ratings-guide p + p {
+  margin-top: 10px;
+}
