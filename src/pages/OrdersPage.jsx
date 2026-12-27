@@ -10,11 +10,11 @@ import { useOnlineStatus } from "../hooks/useOnlineStatus.js";
 
 import "./OrdersPage.css";
 
-const online = useOnlineStatus();
+
 
 function formatPlacedTime(timestamp) {
   const date = timestamp?.toDate?.();
-
+  
   if (!date) return "Syncing…";
 
   return date.toLocaleString("en-MY", {
@@ -27,6 +27,7 @@ function formatPlacedTime(timestamp) {
 }
 
 function OrdersPage() {
+  const online = useOnlineStatus();
   const {
     orders,
     ordersLoading,
