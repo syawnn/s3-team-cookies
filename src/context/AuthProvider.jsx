@@ -1,4 +1,8 @@
-import { useEffect, useState } from 'react'
+// Shared authentication and user profiles
+// Owner: 2410376
+
+import { useEffect, useState } from "react";
+
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -7,129 +11,151 @@ import {
   signOut,
   onAuthStateChanged,
   updateProfile,
-} from 'firebase/auth'
-import {
-  doc,
-  runTransaction,
-  onSnapshot,
-} from 'firebase/firestore'
-import { auth, db } from '../firebase.js'
-import { AuthContext } from './auth-context.js'
+} from "firebase/auth";
 
-// Shared group setup — 2410376
+import { auth } from "../firebase.js";
+import { AuthContext } from "./auth-context.js";
+
+import {
+  ensureUserProfile,
+  subscribeToProfile,
+} from "../services/users.js";
+
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null)
-  const [role, setRole] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [roleError, setRoleError] = useState(null)
+  const [user, setUser] = useState(null);
+  const [profile, setProfile] = useState(null);
+  const [role, setRole] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [roleError, setRoleError] = useState(null);
 
   useEffect(() => {
-    let session = 0
-    let stopProfile = () => {}
+    let session = 0;
+    let stopProfile = () => {};
 
-    const stopAuth = onAuthStateChanged(auth, async (firebaseUser) => {
-      const currentSession = ++session
+    const stopAuth = onAuthStateChanged(
+      auth,
+      async (firebaseUser) => {
+        const currentSession = ++session;
 
-      stopProfile()
-      stopProfile = () => {}
+        stopProfile();
+        stopProfile = () => {};
 
-      setUser(firebaseUser)
-      setRole(null)
-      setRoleError(null)
-      setLoading(true)
+        setUser(firebaseUser);
+        setProfile(null);
+        setRole(null);
+        setRoleError(null);
+        setLoading(true);
 
-      if (!firebaseUser) {
-        setLoading(false)
-        return
+        if (!firebaseUser) {
+          setLoading(false);
+          return;
+        }
+
+        try {
+          await ensureUserProfile(firebaseUser);
+
+          // Ignore results from a previous login session.
+          if (currentSession !== session) return;
+
+          stopProfile = subscribeToProfile(
+            firebaseUser.uid,
+            (nextProfile) => {
+              if (currentSession !== session) return;
+
+              const nextRole = nextProfile?.role;
+              const validRole = [
+                "student",
+                "vendor",
+                "admin",
+              ].includes(nextRole);
+
+              setProfile(nextProfile);
+              setRole(validRole ? nextRole : null);
+              setRoleError(
+                validRole
+                  ? null
+                  : "Your account role is missing or invalid."
+              );
+              setLoading(false);
+            },
+            (error) => {
+              if (currentSession !== session) return;
+
+              console.error(
+                "Could not read user profile:",
+                error
+              );
+
+              setProfile(null);
+              setRole(null);
+              setRoleError(
+                "Could not load your account role. Please log in again."
+              );
+              setLoading(false);
+            }
+          );
+        } catch (error) {
+          if (currentSession !== session) return;
+
+          console.error(
+            "Could not prepare user profile:",
+            error
+          );
+
+          setProfile(null);
+          setRole(null);
+          setRoleError(
+            "Could not load your account role. Please log in again."
+          );
+          setLoading(false);
+        }
       }
-
-      const profileRef = doc(db, 'users', firebaseUser.uid)
-
-      try {
-        // Create missing profiles without overwriting existing roles.
-        await runTransaction(db, async (transaction) => {
-          const snapshot = await transaction.get(profileRef)
-
-          if (!snapshot.exists()) {
-            transaction.set(profileRef, {
-              role: 'student',
-            })
-          }
-        })
-
-        // Ignore results belonging to a previous login session.
-        if (currentSession !== session) return
-
-        stopProfile = onSnapshot(
-          profileRef,
-          (snapshot) => {
-            if (currentSession !== session) return
-
-            const nextRole = snapshot.data()?.role
-            const validRole = ['student', 'vendor', 'admin'].includes(nextRole)
-
-            setRole(validRole ? nextRole : null)
-            setRoleError(
-              validRole ? null : 'Your account role is missing or invalid.'
-            )
-            setLoading(false)
-          },
-          (error) => {
-            if (currentSession !== session) return
-
-            console.error('Could not read account role:', error)
-            setRole(null)
-            setRoleError('Could not load your account role. Please log in again.')
-            setLoading(false)
-          }
-        )
-      } catch (error) {
-        if (currentSession !== session) return
-
-        console.error('Could not prepare user profile:', error)
-        setRole(null)
-        setRoleError('Could not load your account role. Please log in again.')
-        setLoading(false)
-      }
-    })
+    );
 
     return () => {
-      session++
-      stopAuth()
-      stopProfile()
-    }
-  }, [])
+      session++;
+      stopAuth();
+      stopProfile();
+    };
+  }, []);
 
   async function register(name, email, password) {
     const credential = await createUserWithEmailAndPassword(
       auth,
       email,
       password
-    )
+    );
 
-    await updateProfile(credential.user, { displayName: name })
+    await updateProfile(credential.user, {
+      displayName: name,
+    });
+
+    // Save the name even if the auth listener ran before
+    // updateProfile finished.
+    await ensureUserProfile(credential.user, name);
 
     setUser((currentUser) =>
       currentUser?.uid === credential.user.uid
         ? { ...currentUser, displayName: name }
         : currentUser
-    )
+    );
   }
 
   function login(email, password) {
-    return signInWithEmailAndPassword(auth, email, password)
+    return signInWithEmailAndPassword(auth, email, password);
   }
 
   function loginWithGoogle() {
-    return signInWithPopup(auth, new GoogleAuthProvider())
+    return signInWithPopup(auth, new GoogleAuthProvider());
   }
 
   function logout() {
-    return signOut(auth)
+    return signOut(auth);
   }
 
   const value = {
     user,
+    profile,
     role,
     loading,
     roleError,
@@ -137,11 +163,11 @@ export function AuthProvider({ children }) {
     login,
     loginWithGoogle,
     logout,
-  }
+  };
 
   return (
     <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
-  )
+  );
 }
