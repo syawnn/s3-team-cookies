@@ -1,102 +1,166 @@
-// Shared setup: The Daily Bite — 2410376
-import { useState } from 'react'
-import { seedOwnShop } from '../services/seedOwnShop.js'
+// Shared setup: Group shops
+// Owner: 2410376
+
+import { useState } from "react";
+import {
+  loadSeedShops,
+  seedOwnShop,
+} from "../services/seedOwnShop.js";
 
 function SeedOwnShopPage() {
-  const [ownerUid, setOwnerUid] = useState('')
-  const [itemCount, setItemCount] = useState(null)
-  const [busy, setBusy] = useState(false)
-  const [message, setMessage] = useState('')
-  const [error, setError] = useState('')
+  const [shops, setShops] = useState([]);
+  const [shopId, setShopId] = useState("");
+  const [ownerUid, setOwnerUid] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
 
-  async function checkMenu() {
-    setBusy(true)
-    setError('')
-    setMessage('')
-    setItemCount(null)
+  const selectedShop = shops.find((shop) => shop.id === shopId);
+
+  async function handleLoad() {
+    setBusy(true);
+    setError("");
+    setMessage("");
+    setConfirmed(false);
+    setShopId("");
+    setOwnerUid("");
+    setShops([]);
 
     try {
-      const response = await fetch('/api/vendors.json')
-
-      if (!response.ok) {
-        throw new Error('Could not load vendors.json.')
-      }
-
-      const vendors = await response.json()
-      const shop = vendors.find(
-        (vendor) => vendor.id === '2410376-the-daily-bite'
-      )
-
-      if (!shop || !Array.isArray(shop.menu)) {
-        throw new Error('The Daily Bite menu was not found.')
-      }
-
-      setItemCount(shop.menu.length)
+      setShops(await loadSeedShops());
     } catch (err) {
-      setError(err.message)
+      setError(err.message);
     } finally {
-      setBusy(false)
+      setBusy(false);
     }
   }
 
+  function handleShopChange(event) {
+    setShopId(event.target.value);
+    setOwnerUid("");
+    setConfirmed(false);
+    setError("");
+    setMessage("");
+  }
+
   async function handleSeed(event) {
-    event.preventDefault()
-    setBusy(true)
-    setError('')
-    setMessage('')
+    event.preventDefault();
+
+    if (!selectedShop || !confirmed) return;
+
+    setBusy(true);
+    setError("");
+    setMessage("");
 
     try {
-      const count = await seedOwnShop(ownerUid)
-      setMessage(`Created The Daily Bite with ${count} menu items.`)
-      setItemCount(null)
+      const result = await seedOwnShop(shopId, ownerUid);
+
+      setMessage(
+        `Created ${result.name} with ${result.count} menu items.`
+      );
+
+      setShopId("");
+      setOwnerUid("");
+      setConfirmed(false);
     } catch (err) {
-      setError(err.message)
+      setError(err.message);
     } finally {
-      setBusy(false)
+      setBusy(false);
     }
   }
 
   return (
     <section className="card">
-      <h2 className="section-title">Set up The Daily Bite</h2>
+      <h2 className="section-title">Set up group cafés</h2>
 
-      <button type="button" onClick={checkMenu} disabled={busy}>
-        Check menu first
+      <p>
+        Create each café and its menu, then link it to the correct
+        vendor account. Existing cafés will not be overwritten.
+      </p>
+
+      <button type="button" onClick={handleLoad} disabled={busy}>
+        Load cafés
       </button>
 
-      {itemCount !== null && (
-        <p>
-          Found {itemCount} menu items.
-          {itemCount !== 19 && ' Expected 19. Update the menu before seeding.'}
-        </p>
-      )}
-
       <form onSubmit={handleSeed}>
+        <p>
+          <label htmlFor="seed-shop">Café</label>
+          <select
+            id="seed-shop"
+            value={shopId}
+            onChange={handleShopChange}
+            disabled={busy || shops.length === 0}
+            required
+          >
+            <option value="">Choose a café</option>
+
+            {shops.map((shop) => (
+              <option key={shop.id} value={shop.id}>
+                {shop.name} — {shop.id}
+              </option>
+            ))}
+          </select>
+        </p>
+
+        {selectedShop && (
+          <p>
+            <strong>{selectedShop.name}</strong>
+            {" · "}
+            {selectedShop.menu?.length ?? 0} menu items
+          </p>
+        )}
+
         <p>
           <label htmlFor="shop-owner">Vendor account UID</label>
           <input
             id="shop-owner"
             value={ownerUid}
-            onChange={(event) => setOwnerUid(event.target.value)}
-            disabled={busy}
+            onChange={(event) => {
+              setOwnerUid(event.target.value);
+              setConfirmed(false);
+            }}
+            disabled={busy || !selectedShop}
+            autoComplete="off"
             required
           />
         </p>
 
-        <p>Use your regular vendor account’s UID.</p>
+        <p>
+          Copy the full UID from Firebase Authentication. Check the
+          account email belongs to this café’s owner.
+        </p>
+
+        <p>
+          <label>
+            <input
+              type="checkbox"
+              checked={confirmed}
+              onChange={(event) => setConfirmed(event.target.checked)}
+              disabled={busy || !selectedShop || !ownerUid.trim()}
+            />
+            {" "}I checked that this UID belongs to the selected
+            café’s owner.
+          </label>
+        </p>
 
         <button
           type="submit"
-          disabled={busy || itemCount !== 19 || !ownerUid.trim()}
+          disabled={
+            busy ||
+            !selectedShop ||
+            !ownerUid.trim() ||
+            !confirmed
+          }
         >
-          {busy ? 'Working...' : 'Create shop and menu'}
+          {busy ? "Working…" : "Create café and menu"}
         </button>
       </form>
 
       {message && <p role="status">{message}</p>}
       {error && <p role="alert">{error}</p>}
     </section>
-  )
+  );
 }
 
-export default SeedOwnShopPage
+export default SeedOwnShopPage;
