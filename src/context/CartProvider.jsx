@@ -1,50 +1,131 @@
-import { CartContext } from './cart-context.js'
-import { useLocalStorage } from '../hooks/useLocalStorage.js'
+// Shared cart and live student orders
+// Owner: 2410376
 
-// CartProvider owns the cart and the orders, and shares them with every component below it.
-// No more passing cart props through Header, pages and lists (prop drilling).
+import { useEffect, useState } from "react";
+import { CartContext } from "./cart-context.js";
+import { useLocalStorage } from "../hooks/useLocalStorage.js";
+import { useAuth } from "../hooks/useAuth.js";
+import {
+  placeOrders,
+  subscribeToMyOrders,
+} from "../services/orders.js";
+
 export function CartProvider({ children }) {
-  const [cart, setCart] = useLocalStorage('campuseats-cart', [])
-  const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
+  const [cart, setCart] = useLocalStorage("campuseats-cart", []);
+  const { user } = useAuth();
+  const uid = user?.uid;
 
-  function addToCart(item) {
-    setCart((prev) => {
-      const existing = prev.find((line) => line.item.id === item.id)
-      if (existing) {
-        return prev.map((line) => (line.item.id === item.id ? { ...line, qty: line.qty + 1 } : line))
+  const [orderState, setOrderState] = useState({
+    uid: null,
+    orders: [],
+    error: null,
+  });
+
+  useEffect(() => {
+    if (!uid) return;
+
+    let active = true;
+
+    const unsubscribe = subscribeToMyOrders(
+      uid,
+      (orders) => {
+        if (active) {
+          setOrderState({ uid, orders, error: null });
+        }
+      },
+      (err) => {
+        if (active) {
+          setOrderState({
+            uid,
+            orders: [],
+            error: err.message,
+          });
+        }
       }
-      return [...prev, { item, qty: 1 }]
-    })
+    );
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, [uid]);
+
+  const hasCurrentOrders = Boolean(uid) && orderState.uid === uid;
+  const orders = hasCurrentOrders ? orderState.orders : [];
+  const ordersError = hasCurrentOrders ? orderState.error : null;
+  const ordersLoading = Boolean(uid) && !hasCurrentOrders;
+
+  function addToCart(item, vendorId, vendorName) {
+    const cartItem = {
+      ...item,
+      vendorId: vendorId ?? item.vendorId,
+      vendorName: vendorName ?? item.vendorName,
+    };
+
+    setCart((previous) => {
+      const existing = previous.find(
+        (line) => line.item.id === cartItem.id
+      );
+
+      if (existing) {
+        return previous.map((line) =>
+          line.item.id === cartItem.id
+            ? { ...line, qty: line.qty + 1 }
+            : line
+        );
+      }
+
+      return [...previous, { item: cartItem, qty: 1 }];
+    });
   }
 
   function changeQty(itemId, delta) {
-    setCart((prev) =>
-      prev
-        .map((line) => (line.item.id === itemId ? { ...line, qty: line.qty + delta } : line))
-        .filter((line) => line.qty > 0),
-    )
+    setCart((previous) =>
+      previous
+        .map((line) =>
+          line.item.id === itemId
+            ? { ...line, qty: line.qty + delta }
+            : line
+        )
+        .filter((line) => line.qty > 0)
+    );
   }
 
   function removeFromCart(itemId) {
-    setCart((prev) => prev.filter((line) => line.item.id !== itemId))
+    setCart((previous) =>
+      previous.filter((line) => line.item.id !== itemId)
+    );
   }
 
-  function placeOrder(details) {
-    const order = {
-      id: `ord-${Date.now()}`,
-      createdAt: new Date().toISOString(),
-      ...details,
-      lines: cart,
-      total: cart.reduce((sum, line) => sum + line.item.price * line.qty, 0),
-    }
-    setOrders((prev) => [order, ...prev])
-    setCart([])
-    return order
+  async function placeOrder(details) {
+    await placeOrders(user, cart, details);
+
+    // Keep the cart if Firestore rejects or cannot save the order.
+    setCart([]);
   }
 
-  const count = cart.reduce((sum, line) => sum + line.qty, 0)
-  const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
+  const count = cart.reduce((sum, line) => sum + line.qty, 0);
+  const total = cart.reduce(
+    (sum, line) => sum + line.item.price * line.qty,
+    0
+  );
 
-  const value = { cart, orders, count, total, addToCart, changeQty, removeFromCart, placeOrder }
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>
+  const value = {
+    cart,
+    orders,
+    ordersLoading,
+    ordersError,
+    count,
+    total,
+    addToCart,
+    changeQty,
+    removeFromCart,
+    placeOrder,
+  };
+
+  return (
+    <CartContext.Provider value={value}>
+      {children}
+    </CartContext.Provider>
+  );
 }

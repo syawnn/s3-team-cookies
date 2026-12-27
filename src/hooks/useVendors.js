@@ -91,6 +91,8 @@ export function useVendors() {
               const items = menuSnapshot.docs.map((document) => ({
                 ...document.data(),
                 id: document.id,
+                vendorId: shop.id,
+                vendorName: shop.name,
               }));
 
               items.sort((a, b) =>

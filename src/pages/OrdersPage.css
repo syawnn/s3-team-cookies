@@ -1,0 +1,107 @@
+/* Shared student order tracking
+   Owner: 2410376 */
+
+.student-orders {
+  max-width: 1200px;
+  margin: 24px auto 48px;
+}
+
+.student-orders > .section-title {
+  margin-bottom: 10px;
+}
+
+.student-orders > .muted {
+  margin-bottom: 24px;
+}
+
+.student-orders .order-list {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.student-orders .student-order-card {
+  min-width: 0;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid #e0e8e3;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgb(24 61 54 / 3%);
+}
+
+.student-order-card h3 {
+  margin: 0 0 10px;
+  color: #203d34;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.student-order-items,
+.student-order-meta {
+  margin: 6px 0;
+  color: #64766d;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.student-order-meta {
+  font-size: 0.82rem;
+}
+
+.student-order-total {
+  margin: 14px 0;
+  color: #203d34;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.student-orders .order-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.student-orders .order-progress-step {
+  margin: 0;
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: #eef0f2;
+  color: #56616b;
+  box-shadow: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.student-orders .order-progress-step.is-reached {
+  background: #006b60;
+  color: #ffffff;
+}
+
+.student-orders .order-progress-step[aria-current="step"] {
+  outline: 2px solid #acd4c5;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .student-orders .student-order-card {
+    padding: 20px;
+  }
+
+  .student-orders .order-progress {
+    gap: 8px;
+  }
+
+  .student-orders .order-progress-step {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+}
