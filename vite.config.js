@@ -57,7 +57,21 @@ export default defineConfig({
         runtimeCaching: [
           // Feature: queue-estimator · owner 2417740
           // Ratings and Reviews — owner 2410376
-          // Feature route will be added in the member PWA branch.
+          {
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin && url.pathname === "/data/ratings-guide.json",
+            handler: "StaleWhileRevalidate",
+            options: {
+              cacheName: "ratings-guide-2410376",
+              cacheableResponse: {
+                statuses: [200],
+              },
+              expiration: {
+                maxEntries: 1,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+            },
+          },
 
           // Favourites — owner 2413672
           // Feature route will be added by its owner.
