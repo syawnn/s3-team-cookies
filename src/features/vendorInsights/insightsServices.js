@@ -18,9 +18,11 @@ export function subscribeToVendorOrdersById(vendorId, onData, onError) {
     )
 
     return onSnapshot(
-        q, (snapshot) => {
+        q, 
+        {includeMetadataChanges: true },
+        (snapshot) => {
             const orders = snapshot.docs.map((d) => ({id: d.id, ...d.data() }))
-            onData(orders)
+            onData(orders, {fromCache: snapshot.metadata.fromCache})
         },
         (err) => {
             if (onError) onError(err)
@@ -52,7 +54,7 @@ export function computeVendorInsights( orders = [], vendorId = '') {
             //if orders come from local storage across multiple shops, filter to this vendor
             if (vendorId && lineVendorId && lineVendorId !== vendorId) continue
             const name = raw.name || item.name || 'Unnamed item'
-            const qty = Number(raw.qty ?? raw.quatity?? 1)
+            const qty = Number(raw.qty ?? raw.quantity?? 1)
             const price = Number(raw.price ?? item.price ?? 0)
 
             orderHasVendorItems = true
@@ -60,7 +62,7 @@ export function computeVendorInsights( orders = [], vendorId = '') {
 
             const existing = itemMap.get(name) || {name, qtySold:0, revenue:0}
             existing.qtySold += qty 
-            existing.revenue =+ price * qty
+            existing.revenue += price * qty
             itemMap.set(name, existing)
         }
 
@@ -98,7 +100,7 @@ export function computeVendorInsights( orders = [], vendorId = '') {
         }
         if (createdAt?.toDate) {
             const hour = String(createdAt.toDate().getHours()).padStart(2, '0')
-            return `${hour}:00 = ${hour}:59`
+            return `${hour}:00 - ${hour}:59`
         }
         return 'Unspecified time'
     }
