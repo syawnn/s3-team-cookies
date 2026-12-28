@@ -46,7 +46,7 @@ export default defineConfig({
       },
 
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,webmanifest,json}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}"],
 
         cleanupOutdatedCaches: true,
         navigateFallback: "/index.html",
@@ -75,6 +75,14 @@ export default defineConfig({
 
           // Favourites — owner 2413672
           // Feature route will be added by its owner.
+          {
+            urlPattern: ({ url }) =>
+              url.pathname === '/data/halal-allergens.json',
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'halal-allergens-2415644',
+            },
+          },
 
           // Halal and Allergens — owner 2415644
           // Feature route will be added by its owner.

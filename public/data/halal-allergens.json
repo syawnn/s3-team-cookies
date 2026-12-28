@@ -1,0 +1,63 @@
+
+{
+  "halalStatuses": [
+    {
+      "value": "certified",
+      "label": "Halal Certified",
+      "description": "Verified halal certification."
+    },
+    {
+      "value": "self_declared",
+      "label": "Halal (Vendor Declared)",
+      "description": "Halal status declared by the vendor."
+    },
+    {
+      "value": "not_certified",
+      "label": "Not Halal Certified",
+      "description": "The item is not verified as halal certified."
+    },
+    {
+      "value": "unknown",
+      "label": "Halal Status Unknown",
+      "description": "Halal status has not been verified."
+    }
+  ],
+  "allergens": [
+    {
+      "value": "milk",
+      "label": "Milk"
+    },
+    {
+      "value": "eggs",
+      "label": "Eggs"
+    },
+    {
+      "value": "peanuts",
+      "label": "Peanuts"
+    },
+    {
+      "value": "tree_nuts",
+      "label": "Tree Nuts"
+    },
+    {
+      "value": "soy",
+      "label": "Soy"
+    },
+    {
+      "value": "gluten",
+      "label": "Gluten"
+    },
+    {
+      "value": "fish",
+      "label": "Fish"
+    },
+    {
+      "value": "shellfish",
+      "label": "Shellfish"
+    },
+    {
+      "value": "sesame",
+      "label": "Sesame"
+    }
+  ]
+}
