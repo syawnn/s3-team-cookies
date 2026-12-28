@@ -1,20 +1,14 @@
-import { useState } from "react";
 
-const COMMON_ALLERGENS = [
-  { value: "milk", label: "Milk" },
-  { value: "eggs", label: "Eggs" },
-  { value: "peanuts", label: "Peanuts" },
-  { value: "tree_nuts", label: "Tree Nuts" },
-  { value: "soy", label: "Soy" },
-  { value: "gluten", label: "Gluten" },
-  { value: "fish", label: "Fish" },
-  { value: "shellfish", label: "Shellfish" },
-  { value: "sesame", label: "Sesame" },
-];
+import { useState } from "react";
+import { useHalalAllergens } from "./useHalalAllergens";
 
 export default function AllergenFilter({ onFilter }) {
   const [selectedAllergens, setSelectedAllergens] = useState([]);
   const [isOpen, setIsOpen] = useState(false);
+
+  const { data, loading, error } = useHalalAllergens();
+
+  const commonAllergens = data.allergens || [];
 
   function handleChange(value) {
     const updated = selectedAllergens.includes(value)
@@ -48,6 +42,7 @@ export default function AllergenFilter({ onFilter }) {
         >
           Filter Allergens
           <span>{isOpen ? "▲" : "▼"}</span>
+
           {selectedAllergens.length > 0 && (
             <span className="filter-count">
               {selectedAllergens.length}
@@ -58,18 +53,41 @@ export default function AllergenFilter({ onFilter }) {
 
       {isOpen && (
         <div className="allergen-dropdown">
-          <div className="allergen-dropdown-options">
-            {COMMON_ALLERGENS.map((allergen) => (
-              <label key={allergen.value} className="allergen-option">
-                <input
-                  type="checkbox"
-                  checked={selectedAllergens.includes(allergen.value)}
-                  onChange={() => handleChange(allergen.value)}
-                />
-                {allergen.label}
-              </label>
-            ))}
-          </div>
+          {loading && (
+            <p className="muted">
+              Loading allergen options...
+            </p>
+          )}
+
+          {error && (
+            <p className="muted">
+              Unable to load allergen options.
+              Please reconnect to the internet.
+            </p>
+          )}
+
+          {!loading && !error && (
+            <div className="allergen-dropdown-options">
+              {commonAllergens.map((allergen) => (
+                <label
+                  key={allergen.value}
+                  className="allergen-option"
+                >
+                  <input
+                    type="checkbox"
+                    checked={selectedAllergens.includes(
+                      allergen.value
+                    )}
+                    onChange={() =>
+                      handleChange(allergen.value)
+                    }
+                  />
+
+                  {allergen.label}
+                </label>
+              ))}
+            </div>
+          )}
 
           <button
             type="button"
@@ -83,9 +101,13 @@ export default function AllergenFilter({ onFilter }) {
 
       {selectedAllergens.length > 0 && (
         <p className="muted selected-filter-text">
-          Avoiding: {selectedAllergens
-            .map((value) =>
-              COMMON_ALLERGENS.find((a) => a.value === value)?.label
+          Avoiding:{" "}
+          {selectedAllergens
+            .map(
+              (value) =>
+                commonAllergens.find(
+                  (allergen) => allergen.value === value
+                )?.label || value
             )
             .join(", ")}
         </p>
