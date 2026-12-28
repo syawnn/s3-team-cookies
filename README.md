@@ -50,6 +50,8 @@ https://s3-team-cookies.web.app
 | Queue Estimator screen | Firestore cache | Saved copy, writes queued | 2417740 |
 | Halal & Allergens data | `halal-allergens-data-2415644` | StaleWhileRevalidate | 2415644 |
 | Halal & Allergens screen | Firestore cache + Workbox | Saved data available offline | 2415644 |
+| Favourites help text | favourites-data | StaleWhileRevalidate | 2413672 |
+| Favourites box | Firestore cache | Shows the saved list and a cache notice offline | 2413672 |
 
 ## Shared PWA Setup
 

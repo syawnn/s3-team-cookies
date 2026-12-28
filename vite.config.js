@@ -74,7 +74,16 @@ export default defineConfig({
           },
 
           // Favourites — owner 2413672
-          // Feature route will be added by its owner.
+          {
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin && url.pathname === "/data/favourites.json",
+            handler: "StaleWhileRevalidate",
+            options: {
+              cacheName: "favourites-data",
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+
           {
             urlPattern: ({ url }) =>
               url.pathname === '/data/halal-allergens.json',
