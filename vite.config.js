@@ -81,6 +81,11 @@ export default defineConfig({
 
           // Vendor Insights — owner 2415896
           // Feature route will be added by its owner.
+          {
+            urlPattern: ({ url }) => url.pathname === '/data/vendor-insights.json',
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'vendor-insights-data' },
+          },
 
           // Queue Estimator — owner 2417740
           // Preserve the existing asset-caching route.
