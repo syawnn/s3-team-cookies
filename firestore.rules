@@ -279,6 +279,14 @@ service cloud.firestore {
 
         allow delete: if canRemoveQueueEntry();
       }
+
+      // Vendor Insights — Owner: 2415896
+      // Only that shop's vendor (or admin) can read/write private insights.
+        match /insights/{docId} {
+          allow read, write: if
+          isAdmin() ||
+          (hasRole('vendor') && ownsVendor(vendorId));
+      }
     }
 
     match /orders/{orderId} {
@@ -351,6 +359,7 @@ service cloud.firestore {
           (before == 'Ready' && after == 'Collected');
       }
 
+      // Vendor Insights — Owner: 2415896
       // Students read their own orders.
       // Owners read their café's orders; admins can read all.
       allow read: if signedIn() && (
