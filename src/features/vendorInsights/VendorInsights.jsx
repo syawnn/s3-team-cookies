@@ -7,19 +7,23 @@ import {subscribeToVendorOrdersById}
 from './insightsServices.js';
 import {computeVendorInsights} 
 from './insightsServices.js';
+import { useInsightLabels } from './useInsightLabels.js';
 
 function VendorInsights({ vendorId, vendorName}) {
     const {orders: localOrders = []} = useCart()
     const [firestoreOrders, setFirestoreOrders] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
+    const labels = useInsightLabels()
+    const [fromCache, setFromCache] = useState(false)
 
     useEffect(() => {
         setLoading(true)
         setError('')
         const unsubscribe = subscribeToVendorOrdersById(vendorId,
-            (data) => { 
+            (data, meta) => { 
                 setFirestoreOrders(data)
+                setFromCache(meta?.fromCache ?? false)
                 setLoading(false)
             },
             (err) => {
@@ -61,19 +65,24 @@ function VendorInsights({ vendorId, vendorName}) {
             display: 'flex',
             justifyContent:'space-between',
             alignItems: 'center',
-            felxWrap: 'wrap',
+            flexWrap: 'wrap',
             gap: '0.5rem',
             marginBottom: '0.75rem',
         }}
         >
         <div>
-            <span className="tag">Vendor Only · Insights</span>
+            <span className="tag">{labels.badge || 'Vendor Only · Insights'}</span>
             <h3 style={{ margin:'0.2rem 0 0', fontSize: '1.05rem'}}>
                 {vendorName} - Sales &amp; Busy Hours
             </h3>
         </div>
         {loading && <span className="muted">Syncing orders...</span>}
         </div>
+        {fromCache && (
+          <p className="cache-note" style={{ fontSize: '0.8rem', margin: '0 0 0.75rem' }}>
+            Saved copy from your last visit.
+          </p>
+        )}
 
         {/*KPI Summary Row*/}
         <div
@@ -90,7 +99,7 @@ function VendorInsights({ vendorId, vendorName}) {
             borderRadius: '8px',
         }}
         >
-            <p className="muted" style={{ fontSize:'0.8rem'}}>Total Orders</p>
+            <p className="muted" style={{ fontSize: '0.8rem' }}>{labels.totalOrders || 'Total Orders'}</p>
             <p style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>
                 {insights.totalOrders}
             </p>
@@ -101,7 +110,7 @@ function VendorInsights({ vendorId, vendorName}) {
             borderRadius: '8px'
         }}
         >
-            <p className="muted" style={{ fontSize: '0.8rem' }}>Total Revenue</p>
+            <p className="muted" style={{ fontSize: '0.8rem' }}>{labels.totalRevenue || 'Total Revenue'}</p>
             <p style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, color: 'var(--green)' }}>
                 RM {insights.totalRevenue.toFixed(2)}
             </p>
@@ -112,7 +121,7 @@ function VendorInsights({ vendorId, vendorName}) {
             borderRadius: '8px',
         }}
         >
-            <p className="muted" style={{ fontSize: '0.8rem', margin: '0 0 0.2rem' }}>Avg Order Value</p>
+            <p className="muted" style={{ fontSize: '0.8rem', margin: '0 0 0.2rem' }}>{labels.avgOrderValue || 'Avg Order Value'}</p>
             <p style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>
                 RM {insights.avgOrderValue.toFixed(2)}
             </p>
@@ -121,8 +130,8 @@ function VendorInsights({ vendorId, vendorName}) {
 
         {insights.totalOrders === 0 ? (
             <p className="muted">
-                No orders recorded for {vendorName} yet. Once students place orders,
-                your top-selling dishes and peak pickup hours will appear here.
+              {labels.emptyState || `No orders recorded for ${vendorName} yet. 
+              Once students place orders, your top-selling dishes and peak pickup hours will appear here.`}
             </p>
         ) : (
             <div style={{

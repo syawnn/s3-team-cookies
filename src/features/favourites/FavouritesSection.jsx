@@ -4,11 +4,25 @@
 import { useAuth } from "../../hooks/useAuth.js";
 import { useCart } from "../../hooks/useCart.js";
 import { useFavourites } from "./useFavourites.js";
+import { useEffect, useState } from "react";
 
 export default function FavouritesSection({ vendorId, items = [] }) {
   const { user } = useAuth();
   const { addToCart } = useCart();
-  const { ready, error, isFavourite } = useFavourites(user?.uid, vendorId);
+  const { ready, error, fromCache, isFavourite } = useFavourites(user?.uid, vendorId);
+  const [emptyMessage, setEmptyMessage] = useState("No favourites yet.");
+
+  useEffect(() => {
+    if (!user) return;
+
+    fetch("/data/favourites.json")
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load favourites text.");
+        return response.json();
+      })
+      .then((data) => setEmptyMessage(data.emptyMessage))
+      .catch(() => setEmptyMessage("No favourites yet."));
+  }, [user]);
 
   if (!user) return null;
 
@@ -20,14 +34,18 @@ export default function FavouritesSection({ vendorId, items = [] }) {
       aria-labelledby="favourites-title"
       style={{ marginBlock: "12px", minWidth: 0 }}
     >
-      <h3 id="favourites-title">Favourites</h3>
+      {fromCache && (
+        <p className="cache-note" role="status">
+          Saved copy from your last visit.
+        </p>
+      )}
 
       {error ? (
         <p role="alert">{error}</p>
       ) : !ready ? (
         <p className="muted">Loading favourites…</p>
       ) : savedItems.length === 0 ? (
-        <p className="muted">Tap a heart on the menu to save an item here.</p>
+        <p className="muted">{emptyMessage}</p>
       ) : (
         <ul
           aria-label="Saved menu items"

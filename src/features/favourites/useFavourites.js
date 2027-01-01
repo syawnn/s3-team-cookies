@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { collection, deleteDoc, doc, onSnapshot, setDoc } from "firebase/firestore";
-import { db } from "../../firebase.js"; 
+import { db } from "../../firebase.js";
 
 function favouriteId(vendorId, itemId) {
   return encodeURIComponent(JSON.stringify([vendorId, itemId]));
@@ -18,8 +18,13 @@ export function useFavourites(uid, vendorId) {
 
     return onSnapshot(
       collection(db, "users", uid, "favourites"),
+      { includeMetadataChanges: true },
       (result) => {
-        setSnapshot({ uid, ids: new Set(result.docs.map((entry) => entry.id)) });
+        setSnapshot({
+          uid,
+          ids: new Set(result.docs.map((entry) => entry.id)),
+          fromCache: result.metadata.fromCache,
+        });
         setError("");
       },
       () => {
@@ -52,5 +57,11 @@ export function useFavourites(uid, vendorId) {
     }
   }
 
-  return { ready, error, isFavourite, toggleFavourite };
+  return {
+    ready,
+    error,
+    fromCache: ready && snapshot.fromCache,
+    isFavourite,
+    toggleFavourite,
+  };
 }

@@ -1,18 +1,8 @@
+
 import { useState } from "react";
 import { doc, updateDoc } from "firebase/firestore";
 import { db } from "../../firebase.js";
-
-const COMMON_ALLERGENS = [
-  "milk",
-  "eggs",
-  "peanuts",
-  "tree_nuts",
-  "soy",
-  "gluten",
-  "fish",
-  "shellfish",
-  "sesame",
-];
+import { useHalalAllergens } from "./useHalalAllergens";
 
 export default function HalalAllergenEditor({ item, vendorId }) {
   const [halalStatus, setHalalStatus] = useState(
@@ -26,6 +16,9 @@ export default function HalalAllergenEditor({ item, vendorId }) {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
 
+  const { data, loading, error } = useHalalAllergens();
+
+  // Select or deselect an allergen
   function toggleAllergen(allergen) {
     setAllergens((prev) =>
       prev.includes(allergen)
@@ -34,28 +27,46 @@ export default function HalalAllergenEditor({ item, vendorId }) {
     );
   }
 
-  async function handleSave(e) {
+  // Save Halal and allergen information to Firestore
+  function handleSave(e) {
     e.preventDefault();
+
+    if (saving) return;
 
     setSaving(true);
     setMessage("");
 
-    try {
-      await updateDoc(
-        doc(db, "vendors", vendorId, "menu", item.id),
-        {
-          halalStatus,
-          allergens,
-        }
-      );
+    const itemRef = doc(
+      db,
+      "vendors",
+      vendorId,
+      "menu",
+      item.id
+    );
 
-      setMessage("Information updated successfully!");
-    } catch (error) {
-      console.error("Error updating halal information:", error);
-      setMessage("Failed to update. Please try again.");
-    } finally {
-      setSaving(false);
-    }
+    updateDoc(itemRef, {
+      halalStatus,
+      allergens,
+    })
+      .catch((error) => {
+        console.error(
+          "Error updating halal information:",
+          error
+        );
+
+        setMessage(
+          "Unable to sync update. Please check your connection."
+        );
+      })
+      .finally(() => {
+        setSaving(false);
+      });
+
+    setMessage(
+      "Update submitted. Waiting to sync when online."
+    );
+
+    setSaving(false);
   }
 
   return (
@@ -66,50 +77,79 @@ export default function HalalAllergenEditor({ item, vendorId }) {
         <strong>{item.name}</strong>
       </p>
 
-      <label>
+      {/* Halal Status */}
+      <label htmlFor="halalStatus">
         Halal Status
       </label>
 
       <select
+        id="halalStatus"
         value={halalStatus}
         onChange={(e) => setHalalStatus(e.target.value)}
       >
-        <option value="unknown">Unknown</option>
-        <option value="certified">Halal Certified</option>
-        <option value="self_declared">
-          Halal (Vendor Declared)
-        </option>
-        <option value="not_certified">
-          Not Halal Certified
-        </option>
+        {!loading &&
+          !error &&
+          data.halalStatuses.map((status) => (
+            <option
+              key={status.value}
+              value={status.value}
+            >
+              {status.label}
+            </option>
+          ))}
       </select>
 
+      {/* Allergen Selection */}
       <p>
         <strong>Select allergens:</strong>
       </p>
 
-      <div className="filter-options">
-        {COMMON_ALLERGENS.map((allergen) => (
-          <label key={allergen}>
-            <input
-              type="checkbox"
-              checked={allergens.includes(allergen)}
-              onChange={() => toggleAllergen(allergen)}
-            />
-            {allergen}
-          </label>
-        ))}
-      </div>
+      {loading && (
+        <p className="muted">
+          Loading allergen options...
+        </p>
+      )}
 
+      {error && (
+        <p className="muted">
+          Unable to load allergen options.
+          Please reconnect to the internet.
+        </p>
+      )}
+
+      {!loading && !error && (
+        <div className="filter-options">
+          {data.allergens.map((allergen) => (
+            <label key={allergen.value}>
+              <input
+                type="checkbox"
+                checked={allergens.includes(allergen.value)}
+                onChange={() =>
+                  toggleAllergen(allergen.value)
+                }
+              />
+
+              {allergen.label}
+            </label>
+          ))}
+        </div>
+      )}
+
+      {/* Save Button */}
       <button
         type="submit"
         className="btn"
-        disabled={saving}
+        disabled={saving || loading || error}
       >
         {saving ? "Saving..." : "Save Information"}
       </button>
 
-      {message && <p className="muted">{message}</p>}
+      {/* Status Message */}
+      {message && (
+        <p className="muted" role="status">
+          {message}
+        </p>
+      )}
     </form>
   );
 }
