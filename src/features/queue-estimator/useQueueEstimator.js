@@ -15,7 +15,7 @@ export function useQueueEstimator(vendorId, prepMinutes = 5) {
   const [loading, setLoading] = useState(true);
   const [fromCache, setFromCache] = useState(false);
   const [hasPendingWrites, setHasPendingWrites] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     if (!vendorId) {
@@ -33,6 +33,7 @@ export function useQueueEstimator(vendorId, prepMinutes = 5) {
       queueQuery,
       { includeMetadataChanges: true },
       (snapshot) => {
+        setError("");
         setOpenOrdersCount(snapshot.size);
         setFromCache(snapshot.metadata.fromCache);
         setHasPendingWrites(snapshot.metadata.hasPendingWrites);
@@ -40,7 +41,7 @@ export function useQueueEstimator(vendorId, prepMinutes = 5) {
         setError(null);
       },
       (err) => {
-        setError(err);
+        setError(err.message || "Could not load the queue.");
         setLoading(false);
       }
     );
