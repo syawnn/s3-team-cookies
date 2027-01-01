@@ -8,6 +8,7 @@ export default function QueueBadge({ vendorId, prepMinutes }) {
     openOrdersCount,
     estimatedMinutes,
     loading,
+    error,
     fromCache,
     hasPendingWrites,
   } = useQueueEstimator(vendorId, prepMinutes);
